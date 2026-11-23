@@ -757,19 +757,6 @@
       "round_verified": true
     },
     {
-      "category": "Absoluto Masculino",
-      "tournament_id": 1339803,
-      "calendar_id": 3714121,
-      "match_id": 145573592,
-      "home_team": "C.N. MARTORELL",
-      "away_team": "A.E. SANTA EULÀLIA",
-      "start": "2026-12-19T12:00:00+01:00",
-      "venue": "175 - Martorell, CN",
-      "round_name": "Jornada 10",
-      "url": "https://actawp.natacio.cat/ca/tournament/1339803/match/145573592/results",
-      "round_verified": true
-    },
-    {
       "category": "Infantil Mixto B",
       "tournament_id": 1339809,
       "calendar_id": 3714183,
@@ -1107,6 +1094,20 @@
       "venue": "228 - Santa Eulàlia, AE",
       "round_name": "Jornada 11",
       "url": "https://actawp.natacio.cat/ca/tournament/1339810/match/145609071/results",
+      "round_verified": true
+    },
+    {
+      "category": "Absoluto Masculino",
+      "tournament_id": 1339803,
+      "calendar_id": 3714121,
+      "match_id": 145573592,
+      "home_team": "C.N. MARTORELL",
+      "away_team": "A.E. SANTA EULÀLIA",
+      "start": "2027-01-30T18:30:00+01:00",
+      "venue": "175 - Martorell, CN",
+      "round_name": "Jornada 10",
+      "url": "https://actawp.natacio.cat/ca/tournament/1339803/match/145573592/results",
+      "status": "confirmed",
       "round_verified": true
     },
     {
