@@ -836,19 +836,6 @@
       "round_verified": true
     },
     {
-      "category": "Juvenil Masculino",
-      "tournament_id": 1339807,
-      "match_id": 145791423,
-      "home_team": "A.E. SANTA EULÀLIA",
-      "away_team": "CN BADIA/CN MARTORELL",
-      "start": "2026-12-20T12:10:00+01:00",
-      "venue": "228 - Santa Eulàlia, AE",
-      "round_name": "Jornada 6",
-      "status": "confirmed",
-      "url": "https://actawp.natacio.cat/ca/tournament/1339807/match/145791423/results",
-      "round_verified": true
-    },
-    {
       "category": "Cadete Masculino",
       "tournament_id": 1339808,
       "match_id": 145814540,
@@ -1316,6 +1303,19 @@
       "round_name": "Jornada 11",
       "status": "confirmed",
       "url": "https://actawp.natacio.cat/ca/tournament/1339809/match/145791350/results",
+      "round_verified": true
+    },
+    {
+      "category": "Juvenil Masculino",
+      "tournament_id": 1339807,
+      "match_id": 145791423,
+      "home_team": "A.E. SANTA EULÀLIA",
+      "away_team": "CN BADIA/CN MARTORELL",
+      "start": "2027-02-27T17:20:00+01:00",
+      "venue": "228 - Santa Eulàlia, AE",
+      "round_name": "Jornada 6",
+      "status": "confirmed",
+      "url": "https://actawp.natacio.cat/ca/tournament/1339807/match/145791423/results",
       "round_verified": true
     },
     {
