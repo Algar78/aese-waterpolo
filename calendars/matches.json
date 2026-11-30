@@ -797,19 +797,6 @@
       "round_verified": true
     },
     {
-      "category": "Juvenil Masculino",
-      "tournament_id": 1339807,
-      "match_id": 145791447,
-      "home_team": "A.E. SANTA EULÀLIA",
-      "away_team": "C.N. BANYOLES",
-      "start": "2026-12-19T18:45:00+01:00",
-      "venue": "228 - Santa Eulàlia, AE",
-      "round_name": "Jornada 12",
-      "status": "confirmed",
-      "url": "https://actawp.natacio.cat/ca/tournament/1339807/match/145791447/results",
-      "round_verified": true
-    },
-    {
       "category": "Infantil Mixto A",
       "tournament_id": 1339809,
       "match_id": 145791313,
@@ -1264,6 +1251,19 @@
       "venue": "228 - Santa Eulàlia, AE",
       "round_name": "Jornada 4",
       "url": "https://actawp.natacio.cat/ca/tournament/1339806/match/145574407/results",
+      "round_verified": true
+    },
+    {
+      "category": "Juvenil Masculino",
+      "tournament_id": 1339807,
+      "match_id": 145791447,
+      "home_team": "A.E. SANTA EULÀLIA",
+      "away_team": "C.N. BANYOLES",
+      "start": "2027-02-20T18:40:00+01:00",
+      "venue": "228 - Santa Eulàlia, AE",
+      "round_name": "Jornada 12",
+      "status": "confirmed",
+      "url": "https://actawp.natacio.cat/ca/tournament/1339807/match/145791447/results",
       "round_verified": true
     },
     {
