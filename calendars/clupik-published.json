@@ -432,6 +432,18 @@
       "round_name": "Jornada 8",
       "status": "confirmed",
       "url": "https://actawp.natacio.cat/ca/tournament/1339811/match/145939097/results"
+    },
+    {
+      "category": "Juvenil Femenino",
+      "tournament_id": 1339811,
+      "match_id": 145939106,
+      "home_team": "A.E. SANTA EULÀLIA",
+      "away_team": "C.N. BANYOLES/ GEIEG/ C.W. FIGUERES",
+      "start": "2027-02-20T17:20:00+01:00",
+      "venue": "228 - Santa Eulàlia, AE",
+      "round_name": "Jornada 10",
+      "status": "confirmed",
+      "url": "https://actawp.natacio.cat/ca/tournament/1339811/match/145939106/results"
     }
   ]
 }
