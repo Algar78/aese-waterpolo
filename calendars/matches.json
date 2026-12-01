@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "total": 115,
+  "total": 116,
   "matches": [
     {
       "category": "Absoluto Masculino",
@@ -990,6 +990,19 @@
       "round_name": "Jornada 6",
       "url": "https://actawp.natacio.cat/ca/tournament/1339810/match/145609026/results",
       "status": "confirmed",
+      "round_verified": true
+    },
+    {
+      "category": "Juvenil Femenino",
+      "tournament_id": 1339811,
+      "match_id": 145939074,
+      "home_team": "A.E. SANTA EULÀLIA",
+      "away_team": "C.N. BADIA",
+      "start": "2027-01-23T17:20:00+01:00",
+      "venue": "228 - Santa Eulàlia, AE",
+      "round_name": "Jornada 2",
+      "status": "confirmed",
+      "url": "https://actawp.natacio.cat/ca/tournament/1339811/match/145939074/results",
       "round_verified": true
     },
     {

@@ -412,6 +412,18 @@
     {
       "category": "Juvenil Femenino",
       "tournament_id": 1339811,
+      "match_id": 145939074,
+      "home_team": "A.E. SANTA EULÀLIA",
+      "away_team": "C.N. BADIA",
+      "start": "2027-01-23T17:20:00+01:00",
+      "venue": "228 - Santa Eulàlia, AE",
+      "round_name": "Jornada 2",
+      "status": "confirmed",
+      "url": "https://actawp.natacio.cat/ca/tournament/1339811/match/145939074/results"
+    },
+    {
+      "category": "Juvenil Femenino",
+      "tournament_id": 1339811,
       "match_id": 145939097,
       "home_team": "A.E. SANTA EULÀLIA",
       "away_team": "C.N. SANT FELIU",

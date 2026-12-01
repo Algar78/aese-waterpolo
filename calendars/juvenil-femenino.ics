@@ -106,6 +106,23 @@ URL:https://actawp.natacio.cat/ca/tournament/1339811/match/145939069/result
  s
 END:VEVENT
 BEGIN:VEVENT
+UID:actawp-1339811-145939074@aese-waterpolo
+DTSTAMP:20261201T135355Z
+DTSTART:20270123T162000Z
+SEQUENCE:0
+LAST-MODIFIED:20261201T135355Z
+STATUS:CONFIRMED
+SUMMARY:Juvenil Femenino: A.E. SANTA EULÀLIA — C.N. BADIA
+LOCATION:228 - Santa Eulàlia\, AE
+DESCRIPTION:Horario Europe/Madrid. Fuente: ActaWP\nhttps://actawp.natacio.c
+ at/ca/tournament/1339811/match/145939074/results\nEstado: confirmed\nGoogl
+ e Maps: https://www.google.com/maps/search/?api=1&query=Poliesportiu%20Mun
+ icipal%20Santa%20Eul%C3%A0lia%2C%20Jacint%20Verdaguer%2015%2C%20L'Hospital
+ et%20de%20Llobregat
+URL:https://actawp.natacio.cat/ca/tournament/1339811/match/145939074/result
+ s
+END:VEVENT
+BEGIN:VEVENT
 UID:actawp-1339811-145939097@aese-waterpolo
 DTSTAMP:20261201T130856Z
 DTSTART:20270214T095000Z

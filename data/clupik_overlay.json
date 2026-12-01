@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-01T13:08:55.134Z",
-  "clupik_last_success": "2026-12-01T13:08:42.955Z",
+  "checked_at": "2026-12-01T13:53:54.308Z",
+  "clupik_last_success": "2026-12-01T13:53:42.111Z",
   "notices": [
     {
       "tournament_id": 1339803,
@@ -550,6 +550,18 @@
       "start": "2027-04-18T11:30:00+02:00",
       "status": "confirmed",
       "received_at": "2026-12-01T12:58:11.000Z"
+    },
+    {
+      "tournament_id": 1339811,
+      "match_id": 145939074,
+      "category": "Juvenil Femenino",
+      "home_team": "A.E. SANTA EULÀLIA",
+      "away_team": "C.N. BADIA",
+      "venue": "228 - Santa Eulàlia, AE",
+      "round_name": "Jornada 2",
+      "start": "2027-01-23T17:20:00+01:00",
+      "status": "confirmed",
+      "received_at": "2026-12-01T13:39:13.000Z"
     },
     {
       "tournament_id": 1339811,
