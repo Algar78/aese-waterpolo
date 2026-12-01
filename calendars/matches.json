@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "total": 117,
+  "total": 118,
   "matches": [
     {
       "category": "Absoluto Masculino",
@@ -1368,6 +1368,19 @@
       "venue": "228 - Santa Eulàlia, AE",
       "round_name": "Jornada 17",
       "url": "https://actawp.natacio.cat/ca/tournament/1339803/match/145573627/results",
+      "round_verified": true
+    },
+    {
+      "category": "Juvenil Femenino",
+      "tournament_id": 1339811,
+      "match_id": 145939078,
+      "home_team": "C.N. BANYOLES/ GEIEG/ C.W. FIGUERES",
+      "away_team": "A.E. SANTA EULÀLIA",
+      "start": "2027-03-06T17:00:00+01:00",
+      "venue": "171 - Banyoles, CN",
+      "round_name": "Jornada 3",
+      "status": "confirmed",
+      "url": "https://actawp.natacio.cat/ca/tournament/1339811/match/145939078/results",
       "round_verified": true
     },
     {

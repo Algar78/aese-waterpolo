@@ -123,6 +123,23 @@ URL:https://actawp.natacio.cat/ca/tournament/1339811/match/145939074/result
  s
 END:VEVENT
 BEGIN:VEVENT
+UID:actawp-1339811-145939078@aese-waterpolo
+DTSTAMP:20261201T150853Z
+DTSTART:20270306T160000Z
+SEQUENCE:0
+LAST-MODIFIED:20261201T150853Z
+STATUS:CONFIRMED
+SUMMARY:Juvenil Femenino: C.N. BANYOLES/ GEIEG/ C.W. FIGUERES — A.E. SANT
+ A EULÀLIA
+LOCATION:171 - Banyoles\, CN
+DESCRIPTION:Horario Europe/Madrid. Fuente: ActaWP\nhttps://actawp.natacio.c
+ at/ca/tournament/1339811/match/145939078/results\nEstado: confirmed\nGoogl
+ e Maps: https://www.google.com/maps/search/?api=1&query=Club%20Nataci%C3%B
+ 3%20Banyoles%2C%20Passeig%20Antoni%20Gaud%C3%AD%203%2C%20Banyoles
+URL:https://actawp.natacio.cat/ca/tournament/1339811/match/145939078/result
+ s
+END:VEVENT
+BEGIN:VEVENT
 UID:actawp-1339811-145939097@aese-waterpolo
 DTSTAMP:20261201T130856Z
 DTSTART:20270214T095000Z
