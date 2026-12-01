@@ -88,4 +88,38 @@ DESCRIPTION:Horario Europe/Madrid. Fuente: ActaWP\nhttps://actawp.natacio.c
 URL:https://actawp.natacio.cat/ca/tournament/1339811/match/145573802/result
  s
 END:VEVENT
+BEGIN:VEVENT
+UID:actawp-1339811-145939069@aese-waterpolo
+DTSTAMP:20261201T130856Z
+DTSTART:20270418T093000Z
+SEQUENCE:0
+LAST-MODIFIED:20261201T130856Z
+STATUS:CONFIRMED
+SUMMARY:Juvenil Femenino: C.N. SANT FELIU — A.E. SANTA EULÀLIA
+LOCATION:185 - Sant Feliu\, CN
+DESCRIPTION:Horario Europe/Madrid. Fuente: ActaWP\nhttps://actawp.natacio.c
+ at/ca/tournament/1339811/match/145939069/results\nEstado: confirmed\nGoogl
+ e Maps: https://www.google.com/maps/search/?api=1&query=Complex%20Municipa
+ l%20de%20Piscines%2C%20Verge%20de%20Montserrat%202%2C%20Sant%20Feliu%20de%
+ 20Llobregat
+URL:https://actawp.natacio.cat/ca/tournament/1339811/match/145939069/result
+ s
+END:VEVENT
+BEGIN:VEVENT
+UID:actawp-1339811-145939097@aese-waterpolo
+DTSTAMP:20261201T130856Z
+DTSTART:20270214T095000Z
+SEQUENCE:0
+LAST-MODIFIED:20261201T130856Z
+STATUS:CONFIRMED
+SUMMARY:Juvenil Femenino: A.E. SANTA EULÀLIA — C.N. SANT FELIU
+LOCATION:228 - Santa Eulàlia\, AE
+DESCRIPTION:Horario Europe/Madrid. Fuente: ActaWP\nhttps://actawp.natacio.c
+ at/ca/tournament/1339811/match/145939097/results\nEstado: confirmed\nGoogl
+ e Maps: https://www.google.com/maps/search/?api=1&query=Poliesportiu%20Mun
+ icipal%20Santa%20Eul%C3%A0lia%2C%20Jacint%20Verdaguer%2015%2C%20L'Hospital
+ et%20de%20Llobregat
+URL:https://actawp.natacio.cat/ca/tournament/1339811/match/145939097/result
+ s
+END:VEVENT
 END:VCALENDAR

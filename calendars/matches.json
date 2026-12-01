@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "total": 113,
+  "total": 115,
   "matches": [
     {
       "category": "Absoluto Masculino",
@@ -1228,6 +1228,19 @@
       "round_verified": true
     },
     {
+      "category": "Juvenil Femenino",
+      "tournament_id": 1339811,
+      "match_id": 145939097,
+      "home_team": "A.E. SANTA EULÀLIA",
+      "away_team": "C.N. SANT FELIU",
+      "start": "2027-02-14T10:50:00+01:00",
+      "venue": "228 - Santa Eulàlia, AE",
+      "round_name": "Jornada 8",
+      "status": "confirmed",
+      "url": "https://actawp.natacio.cat/ca/tournament/1339811/match/145939097/results",
+      "round_verified": true
+    },
+    {
       "category": "Infantil Mixto B",
       "tournament_id": 1339809,
       "calendar_id": 3714183,
@@ -1433,6 +1446,19 @@
       "venue": "188 - Vallirana, C.N.",
       "round_name": "Jornada 18",
       "url": "https://actawp.natacio.cat/ca/tournament/1339806/match/145574475/results",
+      "round_verified": true
+    },
+    {
+      "category": "Juvenil Femenino",
+      "tournament_id": 1339811,
+      "match_id": 145939069,
+      "home_team": "C.N. SANT FELIU",
+      "away_team": "A.E. SANTA EULÀLIA",
+      "start": "2027-04-18T11:30:00+02:00",
+      "venue": "185 - Sant Feliu, CN",
+      "round_name": "Jornada 1",
+      "status": "confirmed",
+      "url": "https://actawp.natacio.cat/ca/tournament/1339811/match/145939069/results",
       "round_verified": true
     },
     {
