@@ -787,3 +787,80 @@ test('aviso a GitHub: avisa 14 días antes de que caduque el token y no antes',(
   assert.equal(cerca.h.properties.has('AESE_FEEDS_DIRTY'),false);          // el aviso sí se entregó
   noSecret(cerca.h);
 });
+
+// ---- Auditoría del 3/12/2026: tandas de más de 12 avisos y equipos en blanco ----
+// Clupik deja a veces un equipo sin rellenar (Juvenil Femenino J6 y J13: «Nuevo partido en Jornada 6»). La plantilla
+// no cambia, solo se vacía el bloque del equipo, y el lector se llevaba el bloque anterior: el saludo (con el nombre
+// de la persona) o el texto «Jornada N». Un equipo inventado nunca debe llegar al calendario ni al correo de aviso.
+const sinEquipo=(html,equipo)=>html.replace(new RegExp('>\\s*'+equipo+'\\s*<'),'> <');
+test('aviso con fecha y un equipo en blanco: no se inventa el equipo, queda retenido como ilegible',()=>{
+  const h=harness();
+  for(const equipo of ['C\\.N\\. BANYOLES','A\\.E\\. SANTA EULÀLIA']) {
+    const html=sinEquipo(fixtures[0],equipo);
+    assert.notEqual(html,fixtures[0]);                                  // la prueba sí vacía el equipo
+    const m=h.msg(0,'Modificado un partido','2026-10-16T06:33:09Z',html);
+    assert.throws(()=>h.c.parseClupikNotice_(m),/equipo[^.]*sin definir/i);
+    // Un aviso ilegible no toca el calendario: se retiene y se avisa, como cualquier otro aviso sin interpretar.
+    assert.throws(()=>h.c.procesarMensajeAESE_(m,h.calendar),e=>e.unreadable===true);
+  }
+  assert.equal(h.events.length,0);
+});
+test('partido nuevo sin fecha y sin equipo local: se avisa con «(por definir)», sin texto del saludo ni nombres de personas',()=>{
+  const h=harness();
+  const html=sinEquipo(sinFecha().replace('Hola, has sido','Hola ALBERTO  GARRIDO RUIZ, has sido'),'C\\.N\\. BANYOLES');
+  const m=h.msg(0,'Nuevo partido en Jornada 5','2026-10-16T08:00:00Z',html);
+  const n=h.c.parseClupikNotice_(m);
+  assert.equal(n.undated,true);assert.equal(n.home_team,'');assert.equal(n.away_team,'A.E. SANTA EULÀLIA');assert.equal(n.round_name,'Jornada 5');
+  assert.equal(h.c.procesarMensajeAESE_(m,h.calendar),'undated');
+  h.c.aeseFlushNewMatches_();
+  assert.equal(h.mail.length,1);
+  assert.match(String(h.mail[0][2]),/\(por definir\) vs A\.E\. SANTA EULÀLIA/);
+  assert.doesNotMatch(String(h.mail[0][2]),/Hola|ALBERTO|GARRIDO|inscrito/);
+  assert.equal(h.events.length,0);
+});
+test('partido nuevo sin fecha y sin equipo visitante: tampoco se toma el botón «Ver» como equipo',()=>{
+  const h=harness();
+  // Aquí el club juega de local y el rival (visitante) está en blanco; tras el bloque vacío viene el botón «Ver».
+  const html=sinFecha().replace('<div>A.E. SANTA EULÀLIA</div>','<div> </div>').replace('C.N. BANYOLES','A.E. SANTA EULÀLIA')+'<p>Ver</p>';
+  const n=h.c.parseClupikNotice_(h.msg(0,'Nuevo partido en Jornada 5','2026-10-16T08:00:00Z',html));
+  assert.equal(n.undated,true);assert.equal(n.home_team,'A.E. SANTA EULÀLIA');assert.equal(n.away_team,'');
+  h.c.aeseQueueNewMatch_(n);h.c.aeseFlushNewMatches_();
+  assert.match(String(h.mail[0][2]),/A\.E\. SANTA EULÀLIA vs \(por definir\)/);assert.doesNotMatch(String(h.mail[0][2]),/\bVer\b/);
+});
+test('partido nuevo sin fecha con los dos equipos en blanco o de otro club sigue rechazándose',()=>{
+  const h=harness();
+  const vacio=sinEquipo(sinEquipo(sinFecha(),'C\\.N\\. BANYOLES'),'A\\.E\\. SANTA EULÀLIA');
+  assert.throws(()=>h.c.parseClupikNotice_(h.msg(0,'Nuevo partido en Jornada 5','2026-10-16T08:00:00Z',vacio)),/inválidos/);
+});
+
+test('más de 12 avisos de golpe no es un fallo: avanza por tandas, sin correo de alerta, y solo cierra la ventana al terminar',()=>{
+  const h=harness();h.properties.set('ULTIMA_EJECUCION','2026-10-15T10:00:00Z');
+  const messages=Array.from({length:25},(_,i)=>h.msg(0,'Partido',new Date(Date.now()-100000+i*1000).toISOString()));
+  h.c.GmailApp={search:(q,o)=>o===0?[{getMessages:()=>messages}]:[]};
+  h.c.syncActaWPToCalendar=()=>({status:'complete'});
+  h.c.runAESECalendarSync();                                           // 12 de 25: queda trabajo, pero no es un error
+  assert.equal(h.mail.length,0);assert.equal(h.properties.get('AESE_CLUPIK_LAST_ERROR'),'');assert.equal(h.properties.get('AESE_LAST_ERROR'),'');
+  assert.ok(h.properties.get('AESE_CLUPIK_LAST_SUCCESS'));              // hubo avance real
+  assert.equal(h.properties.get('ULTIMA_EJECUCION'),'2026-10-15T10:00:00Z');
+  h.c.runAESECalendarSync();                                           // 24 de 25
+  assert.equal(h.mail.length,0);assert.equal(h.properties.get('ULTIMA_EJECUCION'),'2026-10-15T10:00:00Z');
+  h.c.runAESECalendarSync();                                           // termina
+  assert.equal(h.mail.length,0);assert.notEqual(h.properties.get('ULTIMA_EJECUCION'),'2026-10-15T10:00:00Z');
+  assert.equal(h.properties.get('AESE_CLUPIK_BACKLOG_RUNS'),'0');assert.equal(h.events.length,1);
+});
+test('una tanda pendiente sin ningún avance, o que no acaba nunca, sí es un fallo y avisa',()=>{
+  const h=harness();h.properties.set('ULTIMA_EJECUCION','2026-10-15T10:00:00Z');
+  h.c.syncActaWPToCalendar=()=>({status:'complete'});
+  // Sin avance: el plazo se agota antes de leer nada (Gmail lento, por ejemplo).
+  h.c.GmailApp={search:()=>[]};
+  h.c.procesarPartidosAESE=()=>({status:'pending',processed:0});
+  assert.throws(()=>h.c.runAESECalendarSync(),/Clupik pending/);
+  assert.equal(h.mail.length,1);assert.equal(h.properties.has('AESE_CLUPIK_LAST_SUCCESS'),false);
+  // Con avance, pero seis horas seguidas (24 ciclos) sin vaciarse: algo no cuadra.
+  const g=harness();g.c.syncActaWPToCalendar=()=>({status:'complete'});
+  g.c.procesarPartidosAESE=()=>({status:'pending',processed:12});
+  for(let i=0;i<24;i++)g.c.runAESECalendarSync();
+  assert.equal(g.mail.length,0);
+  assert.throws(()=>g.c.runAESECalendarSync(),/pendientes/);
+  assert.equal(g.mail.length,1);
+});
