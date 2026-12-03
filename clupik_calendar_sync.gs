@@ -43,7 +43,7 @@ function procesarPartidosAESESinBloqueo_() {
   for(let offset=scan.offset;;offset+=100) {
     scan.offset=offset;
     props.setProperty('AESE_CLUPIK_SCAN_V1',JSON.stringify(scan));
-    if(Date.now()>deadline-30000) return {status:'pending'};
+    if(Date.now()>deadline-30000) return {status:'pending',processed};
     const threads=GmailApp.search(query,offset,100);
     messages.length=0;
     for(const thread of threads) for(const message of thread.getMessages()) {
@@ -59,7 +59,7 @@ function procesarPartidosAESESinBloqueo_() {
     if(!/partid|match/i.test(message.getSubject())) continue;
     const doneKey='AESE_CLUPIK_DONE_'+message.getId();
     if(done[doneKey]) { skipped++; continue; }
-    if(processed>=12 || Date.now()>deadline-30000) return {status:'pending'};
+    if(processed>=12 || Date.now()>deadline-30000) return {status:'pending',processed};
     try {
       procesarMensajeAESE_(message,calendar);
       props.setProperty(doneKey,new Date().toISOString());
