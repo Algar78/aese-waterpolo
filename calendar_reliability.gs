@@ -80,6 +80,19 @@ function clupikCategory_(competition,home,away) {
 }
 
 // options.reference(identity) devuelve la fecha ya conocida del partido (ISO) o null.
+// Clupik a veces deja un equipo sin rellenar (Juvenil Femenino J6 y J13, 30/11/2026). La plantilla no cambia: solo se
+// vacía el bloque del equipo, y el bloque vecino (el saludo con el nombre de la persona, «Jornada N», la piscina o el
+// botón «Ver») ocuparía su sitio. Ese texto nunca debe pasar por un equipo: no llegaría a un calendario ni a un correo.
+// Devuelve el nombre si parece un equipo y '' si no lo parece o está en blanco.
+function clupikTeamLabel_(label,competition) {
+  const text=String(label||'').replace(/\s+/g,' ').trim();
+  if(!text || text===':' || text===competition || text.length>80) return '';
+  if(/^(?:hola|bon dia|ver|veure|view|jornada)\b/i.test(text)) return '';
+  if(/^\d+\s*-\s*\S/.test(text) || /^\d{1,2}:\d{2}$/.test(text) || /^\d{2}\/\d{2}\/\d{4}$/.test(text)) return '';
+  if(/inscrit|has sido|has estat|registered/i.test(text)) return '';
+  return text;
+}
+
 function parseClupikNotice_(message,options) {
   const html=message.getBody(), identity=clupikIdentity_(html);
   const clean=text=>decodeClupikHTML_(text.replace(/<[^>]*>/g,' ')).replace(/\s+/g,' ').trim();
@@ -94,16 +107,21 @@ function parseClupikNotice_(message,options) {
   if (ti<0 && di<0 && /nuevo partido|new match|nou partit|partit nou/i.test(subject)) {
     // Un partido se crea antes de tener fecha (auditoría del 18/10/2026: 87 avisos así, sin hora, fecha ni
     // piscina). No es un error: no hay nada que publicar hasta que llegue el aviso con la fecha.
+    // Un equipo en blanco no es un error (suele rellenarse después): queda vacío y se avisa como «(por definir)».
     const colon=blocks.indexOf(':');
-    const home=colon>=2?blocks[colon-2]:'', away=colon>=0?(blocks[colon+1]||''):'';
-    if (!competition || !home || !away || !/SANTA EUL|\bAESE\b/i.test(home+' '+away)) throw Error('Equipos o competición Clupik inválidos');
+    const home=colon>=2?clupikTeamLabel_(blocks[colon-2],competition):'', away=colon>=0?clupikTeamLabel_(blocks[colon+1],competition):'';
+    if (!competition || !/SANTA EUL|\bAESE\b/i.test(home+' '+away)) throw Error('Equipos o competición Clupik inválidos');
     return Object.assign(identity,{undated:true,category:clupikCategory_(competition,home,away),home_team:home,away_team:away,
       round_name:blocks[colon-1]||'',status:'undated'},stamp);
   }
   if (ti<0 || di<0) throw Error('No se pudieron localizar los datos principales del partido');
-  const home=blocks[ti+1], away=blocks[di+1];
+  const home=clupikTeamLabel_(blocks[ti+1],competition), away=clupikTeamLabel_(blocks[di+1],competition);
   const venue=blocks.slice(di+2).find(b=>/^\d+\s*-\s*\S/.test(b));
-  if (!competition || !home || !away || !venue || !/SANTA EUL|\bAESE\b/i.test(home+' '+away)) throw Error('Equipos, competición o piscina Clupik inválidos');
+  if (!competition) throw Error('Equipos, competición o piscina Clupik inválidos');
+  // Con fecha pero sin un equipo no se publica nada: inventar el rival movería un partido real. Se retiene como
+  // ilegible (aeseTriageUnreadable_) y se vuelve a leer cada ciclo hasta que Clupik lo complete.
+  if (!home || !away) throw Error('Equipo local o visitante sin definir en el aviso de Clupik');
+  if (!venue || !/SANTA EUL|\bAESE\b/i.test(home+' '+away)) throw Error('Equipos, competición o piscina Clupik inválidos');
   const year=Number(blocks[di].split('/')[2]);
   const knownTemplate=/id=["']calendar["']/.test(html) && /id=["']clock["']/.test(html);
   const reference=options && options.reference?options.reference(actaWPIdentity_(identity)):null;
@@ -281,7 +299,7 @@ function aeseFlushNewMatches_() {
   let queue=[];
   try { queue=JSON.parse(props.getProperty('AESE_NEW_MATCH_QUEUE')||'[]'); } catch(_) {}
   if(!Array.isArray(queue) || !queue.length) return;
-  const shown=queue.slice(0,30).map(item=>'- '+(item.category||'Categoría sin identificar')+(item.round?' · '+item.round:'')+': '+item.home+' vs '+item.away);
+  const shown=queue.slice(0,30).map(item=>'- '+(item.category||'Categoría sin identificar')+(item.round?' · '+item.round:'')+': '+(item.home||'(por definir)')+' vs '+(item.away||'(por definir)'));
   try {
     MailApp.sendEmail(AESE_ALERT_EMAIL,
       queue.length===1?'AESE: partido nuevo en Clupik, sin fecha ni piscina':'AESE: '+queue.length+' partidos nuevos en Clupik, sin fecha ni piscina',
@@ -438,6 +456,8 @@ function aeseCheckFreshness_(status, attempt) {
   return f;
 }
 
+// Ciclos seguidos (de 15 min) con avisos pendientes tras los que una tanda sin vaciarse se trata como fallo: 6 horas.
+const AESE_CLUPIK_MAX_BACKLOG_RUNS=24;
 function runAESECalendarSync() {
   const props=PropertiesService.getScriptProperties();
   AESE_RUN_DEADLINE=Date.now()+240000;
@@ -447,7 +467,14 @@ function runAESECalendarSync() {
   let clupikFailure=null;
   try {
     const result=procesarPartidosAESE();
-    if(!result || result.status!=='complete') throw Error('Clupik '+(result?result.status:'unknown'));
+    // Más de 12 avisos de golpe (14 el 30/11/2026) se procesan por tandas en ciclos seguidos: una tanda que ha avanzado
+    // y deja trabajo para el siguiente ciclo no es un fallo. Sin avance (el plazo se agota antes de leer nada) o con
+    // demasiados ciclos sin vaciarse, sí lo es. Mientras queden avisos, ULTIMA_EJECUCION no avanza.
+    const backlog=!!result && result.status==='pending' && result.processed>0;
+    const backlogRuns=backlog?(Number(props.getProperty('AESE_CLUPIK_BACKLOG_RUNS'))||0)+1:0;
+    if(backlog && backlogRuns>AESE_CLUPIK_MAX_BACKLOG_RUNS) throw Error('Clupik incompleto: '+backlogRuns+' ciclos seguidos con avisos pendientes');
+    if(!backlog && (!result || result.status!=='complete')) throw Error('Clupik '+(result?result.status:'unknown'));
+    props.setProperty('AESE_CLUPIK_BACKLOG_RUNS',String(backlogRuns));
     props.setProperty('AESE_CLUPIK_LAST_SUCCESS',new Date().toISOString());
     props.setProperty('AESE_CLUPIK_LAST_ERROR','');
   } catch(error) {
