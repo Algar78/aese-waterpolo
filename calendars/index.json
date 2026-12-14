@@ -181,7 +181,18 @@
     "discordant": [
       "1339810:145609026"
     ],
-    "skipped": [],
+    "skipped": [
+      {
+        "identity": "1344940:145986228",
+        "reason": "torneo que el snapshot no publica",
+        "kind": "fuera-de-alcance"
+      },
+      {
+        "identity": "1344940:145986229",
+        "reason": "torneo que el snapshot no publica",
+        "kind": "fuera-de-alcance"
+      }
+    ],
     "retained": [],
     "attention": []
   }
