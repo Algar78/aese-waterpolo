@@ -1222,6 +1222,10 @@
       "query": "Club Natació Sabadell Can Llong, Budapest 1, Sabadell",
       "source": "https://www.natacio.cat/clubs-masters/"
     },
+    "375 - Sabadell, CN - Can Llong - 50m coberta": {
+      "query": "Club Natació Sabadell Can Llong, Carrer de Budapest 1, 08206 Sabadell",
+      "source": "https://www.bcncatfilmcommission.com/en/node/2032012653"
+    },
     "100 - Granollers, CN - P3 - 25m coberta": {
       "query": "Club Natació Granollers, Lluís Companys 10, Granollers",
       "source": "https://cngranollers.org/instalacions/"

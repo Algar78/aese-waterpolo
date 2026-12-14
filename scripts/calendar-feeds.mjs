@@ -15,6 +15,12 @@ export const categories = {
   '1a Div Fem Absoluta B': 'absoluta-femenina-b',
   'Juvenil Masculino': 'juvenil-masculino'
 };
+// Torneos que AESE juega y que no están en el paquete oficial de ActaWP (copas de Navidad, etc.). Un aviso de Clupik de uno
+// de ellos solo se publica si trae el torneo, el nombre EXACTO de la competición y esta categoría; cualquier otra cosa se
+// descarta como siempre. Debe coincidir con AESE_CLUPIK_CUPS de calendar_reliability.gs (una prueba lo comprueba).
+export const extraTournaments = {
+  1344940: {competition: 'OPEN TURBO CHRISTMAS CUP ALEVI MIXT 2026/2027', category: 'Alevín Mixto A'}
+};
 export const escapeICS = value => String(value).replace(/\\/g, '\\\\').replace(/\r\n|\r|\n/g, '\\n').replace(/;/g, '\\;').replace(/,/g, '\\,');
 export function fold(line) {
   let result = '', chunk = '';
@@ -86,6 +92,10 @@ export function parseOverlay(document) {
       seen.add(id);
       const entry = Object.fromEntries(noticeKeys.map(key => [key, raw[key] ?? '']));
       entry.category = canonicalCategory(raw.category);
+      if (raw.competition !== undefined) {
+        if (typeof raw.competition !== 'string' || !raw.competition || raw.competition.length > 200 || /[\u0000-\u001f]/.test(raw.competition)) throw Error('campo competition inválido');
+        entry.competition = raw.competition;
+      }
       if (raw.acknowledged_snapshot !== undefined) entry.acknowledged_snapshot = raw.acknowledged_snapshot;
       entries.push(entry);
     } catch (error) { rejected.push({identity: raw && raw.tournament_id !== undefined ? `${raw.tournament_id}:${raw.match_id}` : '?', reason: error.message}); }
@@ -126,11 +136,18 @@ export function applyOverlay(matches, status, overlay, memory = {}) {
         // temporada, que sigue guardado en Apps Script, no puede colar partidos antiguos en los .ics.
         // Un torneo que el snapshot no publica (otra temporada) es «fuera-de-alcance»: no hay nada que arreglar. En cambio, una
         // categoría que no cuadra dentro de un torneo que sí se publica es un aviso «no-valido»: un partido de AESE no estaría en los .ics.
-        const here = known.get(notice.tournament_id);
-        if (!here) throw Object.assign(Error('torneo que el snapshot no publica'), {scope: true});
-        if (!here.has(notice.category)) throw Error('categoría que el snapshot no publica en este torneo');
+        const here = known.get(notice.tournament_id), cup = extraTournaments[notice.tournament_id];
+        if (cup) {
+          // Copa autorizada (no está en el snapshot): su categoría, y si el aviso trae el nombre de la competición, el exacto.
+          // Apps Script ya solo crea el aviso si el correo traía ese nombre exacto; un punto de lectura con una versión anterior
+          // puede servirlo sin el campo `competition`, y entonces se toma de la tabla.
+          if ((notice.competition !== undefined && notice.competition !== cup.competition) || notice.category !== cup.category) throw Error('competición o categoría que no son las autorizadas para el torneo ' + notice.tournament_id);
+        } else {
+          if (!here) throw Object.assign(Error('torneo que el snapshot no publica'), {scope: true});
+          if (!here.has(notice.category)) throw Error('categoría que el snapshot no publica en este torneo');
+        }
         added.push(take(id, {category: notice.category, tournament_id: notice.tournament_id, match_id: notice.match_id, home_team: notice.home_team, away_team: notice.away_team,
-          start: notice.start, venue: notice.venue, round_name: notice.round_name, status: notice.status,
+          start: notice.start, venue: notice.venue, round_name: notice.round_name, status: notice.status, ...(cup ? {competition: cup.competition} : {}),
           url: `https://actawp.natacio.cat/ca/tournament/${notice.tournament_id}/match/${notice.match_id}/results`}));
       }
     } catch (error) { skipped.push({identity, reason: error.message, kind: error.scope ? 'fuera-de-alcance' : 'no-valido'}); }
@@ -182,7 +199,7 @@ export function eventState(matches, previous = {}, now = '20261010T000000Z') {
   if (Object.keys(previous).some(id => !current.has(id))) throw Error('Partido desaparecido sin cancelación explícita: se conservan los feeds');
   return Object.fromEntries(matches.map(m => {
     const id = uid(m);
-    const hash = createHash('sha256').update(JSON.stringify([m.category,m.start,m.home_team,m.away_team,m.venue,m.url,m.status || 'confirmed',verifiedMapsURL(m.venue)])).digest('hex');
+    const hash = createHash('sha256').update(JSON.stringify([m.category,m.start,m.home_team,m.away_team,m.venue,m.url,m.status || 'confirmed',verifiedMapsURL(m.venue),...(m.competition ? [m.competition] : [])])).digest('hex');
     const old = previous[id];
     return [id, old?.hash === hash ? old : {hash,sequence:old ? old.sequence+1 : 0,stamp:now}];
   }));
@@ -192,7 +209,7 @@ export function feed(name, matches, state = eventState(matches)) {
   for (const m of matches.filter(m => m.category === name).sort((a,b) => a.match_id-b.match_id)) {
     // No se inventa una duración: el snapshot solo contiene la hora de inicio.
     const revision = state[uid(m)];
-    lines.push('BEGIN:VEVENT',`UID:${uid(m)}`,`DTSTAMP:${revision.stamp}`,`DTSTART:${utc(m.start)}`,`SEQUENCE:${revision.sequence}`,`LAST-MODIFIED:${revision.stamp}`,`STATUS:${(m.status || 'confirmed').toUpperCase()}`,`SUMMARY:${escapeICS(`${name}: ${m.home_team} — ${m.away_team}`)}`,`LOCATION:${escapeICS(m.venue)}`,`DESCRIPTION:${escapeICS(`Horario Europe/Madrid. Fuente: ActaWP\n${m.url}\nEstado: ${m.status || 'confirmed'}${verifiedMapsURL(m.venue) ? `\nGoogle Maps: ${verifiedMapsURL(m.venue)}` : ''}`)}`,`URL:${m.url}`,'END:VEVENT');
+    lines.push('BEGIN:VEVENT',`UID:${uid(m)}`,`DTSTAMP:${revision.stamp}`,`DTSTART:${utc(m.start)}`,`SEQUENCE:${revision.sequence}`,`LAST-MODIFIED:${revision.stamp}`,`STATUS:${(m.status || 'confirmed').toUpperCase()}`,`SUMMARY:${escapeICS(`${name}: ${m.home_team} — ${m.away_team}`)}`,`LOCATION:${escapeICS(m.venue)}`,`DESCRIPTION:${escapeICS(`Horario Europe/Madrid. Fuente: ActaWP\n${m.url}${m.competition ? `\nCompetición: ${m.competition}` : ''}\nEstado: ${m.status || 'confirmed'}${verifiedMapsURL(m.venue) ? `\nGoogle Maps: ${verifiedMapsURL(m.venue)}` : ''}`)}`,`URL:${m.url}`,'END:VEVENT');
   }
   lines.push('END:VCALENDAR');
   return lines.map(fold).join('\r\n')+'\r\n';
