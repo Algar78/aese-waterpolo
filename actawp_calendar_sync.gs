@@ -248,13 +248,15 @@ function formatActaWPTitle_(match, start) {
 }
 
 function buildActaWPDescription_(match) {
+  // «Competición» solo aparece en partidos de una copa autorizada (AESE_CLUPIK_CUPS): el resto de descripciones no cambia.
   return [
     ACTAWP_MARKER + actaWPIdentity_(match),
-    'Categoría: ' + (match.category || ''),
+    'Categoría: ' + (match.category || '')
+  ].concat(match.competition ? ['Competición: ' + match.competition] : [], [
     'Piscina: ' + (match.venue || ''),
     'ActaWP: ' + (match.url || ''),
     'Estado: ' + (match.status || 'confirmed')
-  ].concat(actaWPVenueVerified_(match.venue) ? ['Google Maps: ' + actaWPMapsURL_(match.venue)] : [],
+  ], actaWPVenueVerified_(match.venue) ? ['Google Maps: ' + actaWPMapsURL_(match.venue)] : [],
     ['', 'Evento sincronizado automáticamente desde ActaWP.']).join('\n');
 }
 

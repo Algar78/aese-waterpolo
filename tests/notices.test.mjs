@@ -864,3 +864,116 @@ test('una tanda pendiente sin ningún avance, o que no acaba nunca, sí es un fa
   assert.throws(()=>g.c.runAESECalendarSync(),/pendientes/);
   assert.equal(g.mail.length,1);
 });
+
+// ---- Christmas Cup 2026/2027 (torneo 1344940): los cuatro avisos reales del 14/12/2026 ----
+// Son dos avisos por partido (uno por destinatario), no cuatro partidos. La plantilla es la de Clupik; los fixtures van
+// saneados (sin nombres de personas ni tokens). La copa no dice «LLIGA CATALANA»: antes de 14/12 el parser la rechazaba.
+const CUP='OPEN TURBO CHRISTMAS CUP ALEVI MIXT 2026/2027', CUP_VENUE='375 - Sabadell, CN - Can Llong - 50m coberta';
+const cupNames=['j1-a','j1-b','j2-a','j2-b'];
+const cupHtml=cupNames.map(n=>read('tests/fixtures/christmas-cup-'+n+'.html'));
+const cupAt=['2026-12-14T07:59:03Z','2026-12-14T07:59:02Z','2026-12-14T07:59:05Z','2026-12-14T07:59:05Z'];
+const cupMails=(h,html=cupHtml)=>html.map((body,i)=>{
+  const m=h.msg(0,'Nuevo partido en Jornada '+(i<2?1:2),cupAt[i],body);m.getId=()=>'cup-'+cupNames[i];return m;});
+const identityOf=n=>n.tournament_id+':'+n.match_id;
+
+test('Christmas Cup: los cuatro avisos del 14/12 (dos por partido) son exactamente dos partidos del torneo 1344940',()=>{
+  const h=harness();
+  const parsed=cupMails(h).map(m=>h.c.parseClupikNotice_(m));
+  assert.deepEqual([...new Set(parsed.map(identityOf))].sort(),['1344940:145986228','1344940:145986229']);
+  const strip=({received_at,message_id,...rest})=>JSON.stringify(rest);
+  assert.equal(strip(parsed[0]),strip(parsed[1]));                       // las dos copias del mismo partido dicen lo mismo
+  assert.equal(strip(parsed[2]),strip(parsed[3]));
+  const [a,b]=[parsed[0],parsed[2]];
+  assert.deepEqual([a.start,a.home_team,a.away_team,a.venue,a.round_name,a.status],
+    ['2026-12-28T11:00:00+01:00','C.N. BARCELONA','A.E. SANTA EULÀLIA',CUP_VENUE,'Jornada 1','confirmed']);
+  assert.deepEqual([b.start,b.home_team,b.away_team,b.venue,b.round_name,b.status],
+    ['2026-12-28T12:45:00+01:00','A.E. SANTA EULÀLIA','C.N. SANT FELIU',CUP_VENUE,'Jornada 2','confirmed']);
+  for(const n of [a,b]){assert.equal(n.category,'Alevín Mixto A');assert.equal(n.competition,CUP);}
+  assert.equal(a.url,'https://actawp.natacio.cat/ca/tournament/1344940/match/145986228/results');
+});
+
+test('Christmas Cup: solo se admite el nombre exacto de la copa y solo para el torneo 1344940',()=>{
+  const h=harness();
+  const [m]=cupMails(h);
+  const otherTournament=h.msg(0,'Nuevo partido en Jornada 1',cupAt[0],cupHtml[0].replace(/tournament%2F1344940/g,'tournament%2F1344941'));
+  const otherName=h.msg(0,'Nuevo partido en Jornada 1',cupAt[0],cupHtml[0].replace(/ALEVI MIXT 2026\/2027/g,'ALEVI MIXT 2027/2028'));
+  const lowerCase=h.msg(0,'Nuevo partido en Jornada 1',cupAt[0],cupHtml[0].replace(/OPEN TURBO CHRISTMAS CUP/g,'Open Turbo Christmas Cup'));
+  assert.doesNotThrow(()=>h.c.parseClupikNotice_(m));
+  for(const wrong of [otherTournament,otherName,lowerCase]) {
+    assert.throws(()=>h.c.parseClupikNotice_(wrong),/competición/);
+    assert.throws(()=>h.c.procesarMensajeAESE_(wrong,h.calendar),e=>e.unreadable===true);
+  }
+  assert.equal(h.events.length,0);
+});
+
+test('Christmas Cup: los cuatro correos dejan dos eventos en el Calendar con hora, sede, ID y copa; reenviarlos o repetir la ejecución no duplica',()=>{
+  const h=harness(),mails=cupMails(h);
+  for(const m of mails) h.c.procesarMensajeAESE_(m,h.calendar);
+  assert.equal(h.events.length,2);
+  const [a,b]=h.events;
+  assert.equal(a.getTitle(),'11:00 C.N. BARCELONA vs A.E. SANTA EULÀLIA — Alevín Mixto A');
+  assert.equal(b.getTitle(),'12:45 A.E. SANTA EULÀLIA vs C.N. SANT FELIU — Alevín Mixto A');
+  assert.equal(a.getStartTime().toISOString(),'2026-12-28T10:00:00.000Z');
+  assert.equal(b.getStartTime().toISOString(),'2026-12-28T11:45:00.000Z');
+  assert.equal(a.getLocation(),CUP_VENUE);assert.equal(b.getLocation(),CUP_VENUE);
+  const maps='Google Maps: https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(venues[CUP_VENUE].query);
+  for(const [e,id] of [[a,'1344940:145986228'],[b,'1344940:145986229']]) {
+    const d=e.getDescription();
+    assert.match(d,new RegExp('(?:^|\\n)ACTAWP_MATCH_ID:'+id+'(?:\\n|$)'));
+    assert.match(d,/Categoría: Alevín Mixto A/);assert.ok(d.includes('Competición: '+CUP));assert.ok(d.includes('Piscina: '+CUP_VENUE));
+    assert.ok(d.includes(maps));assert.ok(!d.includes('264'));
+  }
+  // Un reenvío (otro correo del mismo partido, más tarde) y una segunda pasada completa: nada nuevo.
+  const resent=h.msg(0,'Nuevo partido en Jornada 1','2026-12-15T09:00:00Z',cupHtml[0]);resent.getId=()=> 'cup-j1-resend';
+  h.c.procesarMensajeAESE_(resent,h.calendar);
+  for(const m of mails) h.c.procesarMensajeAESE_(m,h.calendar);
+  assert.equal(h.events.length,2);
+  assert.deepEqual([...h.properties.keys()].filter(k=>k.startsWith('AESE_NOTICE_')).sort(),['AESE_NOTICE_1344940:145986228','AESE_NOTICE_1344940:145986229']);
+  assert.equal(h.mail.length,0);                                            // sede verificada: ninguna alerta
+});
+
+test('Christmas Cup: si el partido ya existe en el Calendar (creado a mano con su ID) se reconoce y no se duplica',()=>{
+  const h=harness();
+  const manual=h.calendar.createEvent('28/12 Christmas Cup',new Date('2026-12-28T10:00:00Z'),new Date('2026-12-28T11:30:00Z'),
+    {description:'ACTAWP_MATCH_ID:1344940:145986228\nañadido a mano',location:''});
+  for(const m of cupMails(h)) h.c.procesarMensajeAESE_(m,h.calendar);
+  assert.equal(h.events.length,2);                                          // el manual + el que faltaba, no tres
+  assert.equal(h.events[0],manual);
+  assert.equal(manual.getTitle(),'11:00 C.N. BARCELONA vs A.E. SANTA EULÀLIA — Alevín Mixto A');
+  assert.equal(manual.getLocation(),CUP_VENUE);
+});
+
+test('Christmas Cup: una pasada programada con los cuatro correos y un aviso normal de liga deja 3 partidos; el de liga sigue como siempre',()=>{
+  const h=harness();h.properties.set('ULTIMA_EJECUCION','2026-12-10T10:00:00Z');
+  const league=h.msg(0,'Modificado un partido','2026-12-14T08:30:00Z');league.getId=()=> 'liga-1';
+  const mails=[...cupMails(h),league];
+  h.c.GmailApp={search:(q,o)=>o===0?[{getMessages:()=>mails}]:[]};
+  h.c.syncActaWPToCalendar=()=>({status:'complete'});
+  h.c.runAESECalendarSync();
+  assert.equal(h.events.length,3);
+  assert.equal(h.events.filter(e=>/1344940:/.test(e.getDescription())).length,2);
+  assert.ok(h.events.some(e=>/ACTAWP_MATCH_ID:1339808:145574486/.test(e.getDescription())));
+  assert.equal(h.mail.length,0);assert.equal(h.properties.get('AESE_CLUPIK_LAST_ERROR'),'');
+  for(const n of cupNames) assert.ok(h.properties.get('AESE_CLUPIK_DONE_cup-'+n),'aviso '+n+' atendido');
+  assert.ok(![...h.properties.keys()].some(k=>k.startsWith('AESE_CLUPIK_BAD_')));
+  const before=h.events.length;
+  h.c.runAESECalendarSync();                                                // segunda ejecución: sin duplicados
+  assert.equal(h.events.length,before);
+});
+
+test('Christmas Cup: la sede 375 (50 m) está verificada y no se confunde con la 264 (33 m)',()=>{
+  const v375=venues[CUP_VENUE],v264=venues['264 - Sabadell, CN - Can Llong - 33m'];
+  assert.ok(v375,'falta la sede 375 en data/venues.json');
+  assert.match(v375.query,/Budapest,? 1/);assert.match(v375.query,/Sabadell/);assert.match(v375.source,/^https:\/\//);
+  assert.deepEqual(v264,{query:'Club Natació Sabadell Can Llong, Budapest 1, Sabadell',source:'https://www.natacio.cat/clubs-masters/'});
+  assert.notEqual(v375.query,v264.query);
+  const h=harness();
+  assert.equal(h.c.actaWPVenueVerified_(CUP_VENUE),true);assert.equal(h.c.actaWPVenueVerified_('264 - Sabadell, CN - Can Llong - 33m'),true);
+});
+
+test('Christmas Cup: un aviso de la liga con otra competición sigue leyéndose igual (categoría, equipos, fecha) y sin campo de copa',()=>{
+  const h=harness();
+  const a=h.c.parseClupikNotice_(h.msg());
+  assert.equal(a.competition,undefined);assert.match(a.category,/CADET/i);
+  assert.equal(a.start,'2026-10-24T13:00:00+02:00');
+});

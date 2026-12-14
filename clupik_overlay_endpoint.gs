@@ -13,7 +13,7 @@
  * texto libre del aviso. No escribe nada ni toca el Calendar.
  */
 const AESE_OVERLAY_SCHEMA = 1;
-const AESE_OVERLAY_FIELDS = ['category','home_team','away_team','venue','round_name','start','status','received_at','acknowledged_snapshot'];
+const AESE_OVERLAY_FIELDS = ['category','home_team','away_team','venue','round_name','start','status','received_at','acknowledged_snapshot','competition'];   // «competition» solo existe en las copas autorizadas
 
 function aeseOverlayText_(value) {
   // Cada campo es un texto corto de una línea; cualquier otra cosa se descarta.

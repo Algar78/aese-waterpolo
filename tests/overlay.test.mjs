@@ -8,7 +8,7 @@ import {execFileSync} from 'node:child_process';
 import {readFileSync, mkdtempSync, mkdirSync, writeFileSync, cpSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {applyOverlay, parseOverlay, generate, feed, eventState, uid, categories, canonicalCategory, validate, readMemory} from '../scripts/calendar-feeds.mjs';
+import {applyOverlay, parseOverlay, generate, feed, eventState, uid, categories, extraTournaments, canonicalCategory, validate, readMemory} from '../scripts/calendar-feeds.mjs';
 import {mergeOverlay, plan, run, readSource, sourcePattern, STALE_SCAN_MS, attentionAlert, report} from '../scripts/clupik-overlay.mjs';
 
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
@@ -623,4 +623,148 @@ test('run(): con algo pendiente en el manifiesto se regenera aunque no haya avis
     assert.deepEqual([result.changed, result.regenerate], [false, true]);
     assert.equal(JSON.parse(readFileSync(join(dir, 'data/clupik_overlay.json'), 'utf8')).rejected.length, 1);
   } finally { rmSync(dir, {recursive: true, force: true}); }
+});
+
+// ---- Christmas Cup 2026/2027 (torneo 1344940): de los avisos de Clupik al .ics de «AESE · Alevín Mixto A» ----
+// La copa no está en el paquete oficial de ActaWP (otro torneo, otra competición): hasta ahora un aviso así se descartaba como
+// «torneo que el snapshot no publica». Se admite SOLO ese torneo, con ese nombre exacto y esa categoría; todo lo demás sigue igual.
+const CUP = 'OPEN TURBO CHRISTMAS CUP ALEVI MIXT 2026/2027', CUP_VENUE = '375 - Sabadell, CN - Can Llong - 50m coberta';
+const cupNotice = (extra = {}) => ({tournament_id: 1344940, match_id: 145986228, category: 'Alevín Mixto A', competition: CUP, home_team: 'C.N. BARCELONA',
+  away_team: 'A.E. SANTA EULÀLIA', venue: CUP_VENUE, round_name: 'Jornada 1', start: '2026-12-28T11:00:00+01:00', status: 'confirmed', received_at: '2026-12-14T07:59:03Z', ...extra});
+const cupA = cupNotice(), cupB = cupNotice({match_id: 145986229, home_team: 'A.E. SANTA EULÀLIA', away_team: 'C.N. SANT FELIU', round_name: 'Jornada 2', start: '2026-12-28T12:45:00+01:00'});
+const alevinA = categories['Alevín Mixto A'];
+const unfold = text => text.replace(/\r\n /g, '');                                     // RFC 5545: las líneas largas van plegadas
+
+test('Christmas Cup: el generador admite los dos partidos del torneo 1344940 en Alevín Mixto A, con la copa, y no toca el snapshot', () => {
+  const out = applyOverlay(snapshot, status, doc([cupA, cupB]));
+  assert.deepEqual(out.added, ['1344940:145986228', '1344940:145986229']);
+  assert.deepEqual(out.skipped, []);
+  assert.equal(out.matches.length, snapshot.length + 2);
+  assert.deepEqual(out.matches.slice(0, snapshot.length), snapshot);
+  const [a, b] = out.matches.slice(-2);
+  assert.deepEqual([a.category, a.competition, a.start, a.venue, a.round_name], ['Alevín Mixto A', CUP, '2026-12-28T11:00:00+01:00', CUP_VENUE, 'Jornada 1']);
+  assert.deepEqual([b.category, b.start, b.home_team, b.away_team], ['Alevín Mixto A', '2026-12-28T12:45:00+01:00', 'A.E. SANTA EULÀLIA', 'C.N. SANT FELIU']);
+  assert.equal(a.url, 'https://actawp.natacio.cat/ca/tournament/1344940/match/145986228/results');
+  assert.equal(out.counts['Alevín Mixto A'], snapshot.filter(m => m.category === 'Alevín Mixto A').length + 2);
+});
+
+test('Christmas Cup: solo ese torneo, con ese nombre y esa categoría; cualquier otra cosa se sigue descartando con su motivo', () => {
+  const out = applyOverlay(snapshot, status, doc([
+    cupNotice({match_id: 1, tournament_id: 1344941}),                                   // otro torneo con el mismo nombre
+    cupNotice({match_id: 2, competition: 'OPEN TURBO CHRISTMAS CUP ALEVI MIXT 2027/2028'}),
+    cupNotice({match_id: 4, category: 'Cadete Masculino'}),                              // la copa solo va a Alevín Mixto A
+    {...cupNotice({match_id: 5}), tournament_id: 1200000}                                // otra temporada: fuera de alcance
+  ]));
+  assert.deepEqual(out.added, []);
+  assert.equal(out.skipped.length, 4);
+  assert.equal(out.matches.length, snapshot.length);
+});
+
+test('Christmas Cup: un aviso de la copa servido sin el campo competition (punto de lectura de una versión anterior) se publica igual, con el nombre de la copa', () => {
+  const {competition, ...old} = cupA;
+  const out = applyOverlay(snapshot, status, doc([old]));
+  assert.deepEqual(out.added, ['1344940:145986228']);
+  assert.deepEqual(out.skipped, []);
+  assert.equal(out.matches.at(-1).competition, CUP);
+  assert.ok(unfold(feed('Alevín Mixto A', out.matches, eventState(out.matches))).includes(`Competición: ${CUP}`));
+  // Con otro nombre de competición o con otra categoría sigue sin publicarse.
+  assert.equal(applyOverlay(snapshot, status, doc([{...old, competition: 'OTRA COPA'}])).added.length, 0);
+  assert.equal(applyOverlay(snapshot, status, doc([{...old, category: 'Cadete Masculino'}])).added.length, 0);
+});
+
+test('Christmas Cup: cada partido sale una sola vez, con su hora UTC, sede, copa y enlace, en el .ics de Alevín Mixto A y en ningún otro; los demás eventos no cambian', () => {
+  const out = applyOverlay(snapshot, status, doc([cupA, cupB, cupA]));                  // un aviso repetido no duplica
+  const state = eventState(out.matches), base = eventState(snapshot);
+  const ics = feed('Alevín Mixto A', out.matches, state);
+  for (const [id, utcStart] of [[145986228, '20261228T100000Z'], [145986229, '20261228T114500Z']]) {
+    const event = unfold(ics).split('BEGIN:VEVENT').filter(t => t.includes(`UID:actawp-1344940-${id}@aese-waterpolo`));
+    assert.equal(event.length, 1);
+    assert.ok(event[0].includes(`DTSTART:${utcStart}`));
+    assert.ok(event[0].includes('LOCATION:375 - Sabadell\\, CN - Can Llong - 50m coberta'));
+    assert.ok(event[0].includes(`Competición: ${CUP}`));
+    assert.ok(event[0].includes(encodeURIComponent(venues[CUP_VENUE].query)));
+    assert.ok(event[0].includes(`https://actawp.natacio.cat/ca/tournament/1344940/match/${id}/results`));
+  }
+  assert.ok(unfold(ics).includes('SUMMARY:Alevín Mixto A: C.N. BARCELONA — A.E. SANTA EULÀLIA'));
+  for (const name of Object.keys(categories).filter(n => n !== 'Alevín Mixto A')) {
+    assert.equal(feed(name, out.matches, state), feed(name, snapshot, base), name);       // el resto de feeds, idénticos
+    assert.ok(!feed(name, out.matches, state).includes('1344940'));
+  }
+  // En «Alevín Mixto A» los eventos de siempre no cambian ni de contenido ni de SEQUENCE.
+  const without = feed('Alevín Mixto A', snapshot, base).split('BEGIN:VEVENT');
+  for (const old of without.slice(1)) assert.ok(ics.includes(old.replace(/END:VCALENDAR[\s\S]*$/, '')));
+  for (const m of snapshot) assert.deepEqual(state[uid(m)], base[uid(m)]);
+});
+
+test('Christmas Cup: generate() añade los dos partidos una sola vez, no cambia ningún otro evento y una segunda pasada no cambia nada', () => {
+  const dir = tempRepoPublished();                                                       // estado publicado real: calendars/ y data/
+  const isCup = id => id.startsWith('actawp-1344940-');
+  const stripCup = text => text.replace(/BEGIN:VEVENT\r\n(?:(?!END:VEVENT)[\s\S])*?UID:actawp-1344940-[\s\S]*?END:VEVENT\r\n/g, '');
+  try {
+    // Con o sin los partidos de la copa ya publicados, lo que no es de la copa tiene que quedar exactamente como estaba.
+    const published = {}; for (const slug of slugs) published[slug] = stripCup(read(`calendars/${slug}.ics`));
+    const oldState = Object.fromEntries(Object.entries(JSON.parse(read('calendars/event-state.json'))).filter(([id]) => !isCup(id)));
+    const oldView = JSON.parse(read('calendars/matches.json')).matches.filter(m => m.tournament_id !== 1344940);
+    const current = JSON.parse(read('data/clupik_overlay.json'));
+    const others = current.notices.filter(n => n.tournament_id !== 1344940);
+    writeFileSync(join(dir, 'data/clupik_overlay.json'), JSON.stringify({...current, notices: [...others, cupA, cupB]}));
+    quiet(() => generate(root(dir), new Date('2026-12-14T20:00:00Z')));
+    const first = Object.fromEntries(slugs.map(slug => [slug, icsOf(dir, slug)]));
+    for (const slug of slugs.filter(s => s !== alevinA)) assert.equal(first[slug], published[slug], slug);
+    const a = first[alevinA];
+    assert.equal(a.split('UID:actawp-1344940-145986228@aese-waterpolo').length, 2);
+    assert.equal(a.split('UID:actawp-1344940-145986229@aese-waterpolo').length, 2);
+    assert.equal(stripCup(a), published[alevinA]);                                       // quitando los dos eventos, es el publicado
+    const newState = JSON.parse(readFileSync(join(dir, 'calendars/event-state.json'), 'utf8'));
+    for (const [id, revision] of Object.entries(oldState)) assert.deepEqual(newState[id], revision, id);
+    assert.deepEqual(Object.keys(newState).filter(isCup).sort(), ['actawp-1344940-145986228@aese-waterpolo', 'actawp-1344940-145986229@aese-waterpolo']);
+    // La vista de la app (matches.json) sale de la misma lista que los .ics: añade solo los dos partidos (con su copa); el resto, igual.
+    const view = JSON.parse(readFileSync(join(dir, 'calendars/matches.json'), 'utf8'));
+    assert.deepEqual(view.matches.filter(m => m.tournament_id === 1344940).map(m => [m.match_id, m.round_name, m.competition, m.category]), [
+      [145986228, 'Jornada 1', CUP, 'Alevín Mixto A'], [145986229, 'Jornada 2', CUP, 'Alevín Mixto A']]);
+    assert.deepEqual(view.matches.filter(m => m.tournament_id !== 1344940), oldView);
+    assert.equal(view.total, oldView.length + 2);
+    const manifest = JSON.parse(readFileSync(join(dir, 'calendars/index.json'), 'utf8'));
+    assert.equal(manifest.total, oldView.length + 2);
+    assert.deepEqual(manifest.clupik_overlay.added.filter(id => id.startsWith('1344940:')), ['1344940:145986228', '1344940:145986229']);
+    assert.deepEqual(manifest.clupik_overlay.attention, []);
+    quiet(() => generate(root(dir), new Date('2026-12-14T21:00:00Z')));                  // segunda pasada: byte a byte igual
+    for (const slug of slugs) assert.equal(icsOf(dir, slug), first[slug], slug);
+    // Si Apps Script dejara de servir estos avisos, los partidos ya publicados no desaparecen (y conservan la copa).
+    writeFileSync(join(dir, 'data/clupik_overlay.json'), JSON.stringify({...current, notices: others}));
+    quiet(() => generate(root(dir), new Date('2026-12-14T22:00:00Z')));
+    assert.equal(icsOf(dir, alevinA), a);
+    assert.ok(unfold(a).includes(`Competición: ${CUP}`));
+  } finally { rmSync(dir, {recursive: true, force: true}); }
+});
+
+test('Christmas Cup: de los cuatro correos al .ics — Apps Script sirve dos avisos (uno por partido, con la copa) y el generador los publica', () => {
+  const h = appsScript();
+  const names = ['j1-a', 'j1-b', 'j2-a', 'j2-b'], ats = ['2026-12-14T07:59:03Z', '2026-12-14T07:59:02Z', '2026-12-14T07:59:05Z', '2026-12-14T07:59:05Z'];
+  names.forEach((n, i) => {
+    const m = h.msg(0, 'Nuevo partido en Jornada ' + (i < 2 ? 1 : 2), ats[i], read('tests/fixtures/christmas-cup-' + n + '.html'));
+    m.getId = () => 'cup-' + n;
+    h.c.procesarMensajeAESE_(m, h.calendar);
+  });
+  h.properties.set('AESE_CLUPIK_LAST_SUCCESS', '2026-12-14T08:00:00.000Z');
+  h.c.doGet();
+  const published = JSON.parse(h.served.at(-1).text);
+  assert.equal(published.notices.length, 2);
+  assert.deepEqual(published.notices.map(n => `${n.tournament_id}:${n.match_id}`), ['1344940:145986228', '1344940:145986229']);
+  for (const n of published.notices) assert.equal(n.competition, CUP);
+  assert.doesNotMatch(h.served.at(-1).text, /message_id|cup-j|@|PERSONA/);                // nunca correos ni identificadores de mensaje
+  const parsed = parseOverlay(published);
+  assert.deepEqual(parsed.rejected, []);
+  const out = applyOverlay(snapshot, status, published);
+  assert.deepEqual(out.added, ['1344940:145986228', '1344940:145986229']);
+  assert.deepEqual(out.skipped, []);
+});
+
+test('Christmas Cup: la copa autorizada es exactamente la misma en Apps Script y en el generador', () => {
+  const h = appsScript();
+  const inScript = JSON.parse(JSON.stringify(vm.runInContext('AESE_CLUPIK_CUPS', h.c)));
+  assert.deepEqual(inScript, JSON.parse(JSON.stringify(extraTournaments)));
+  assert.deepEqual(Object.keys(extraTournaments), ['1344940']);
+  assert.equal(extraTournaments[1344940].competition, CUP);
+  assert.ok(extraTournaments[1344940].category in categories);
 });

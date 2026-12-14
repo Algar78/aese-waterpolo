@@ -6,6 +6,17 @@ const AESE_NOTICE_PREFIX = 'AESE_NOTICE_';
 let AESE_SNAPSHOT_CACHE = null;
 let AESE_RUN_DEADLINE = null;
 
+// Torneos que AESE juega y que no están en el paquete oficial de ActaWP (copas de Navidad, etc.). Solo se admiten por
+// torneo Y nombre exacto de la competición, y se publican siempre en la categoría indicada: la copa no dice «LLIGA CATALANA»
+// ni lleva letra de equipo. Cualquier otro nombre o torneo sigue siendo un aviso ilegible (se retiene y se avisa).
+// Debe coincidir con `extraTournaments` de scripts/calendar-feeds.mjs (una prueba lo comprueba).
+const AESE_CLUPIK_CUPS = {
+  '1344940': {competition: 'OPEN TURBO CHRISTMAS CUP ALEVI MIXT 2026/2027', category: 'Alevín Mixto A'}
+};
+function aeseCupByCompetition_(competition) {
+  return Object.keys(AESE_CLUPIK_CUPS).map(id=>AESE_CLUPIK_CUPS[id]).find(cup=>cup.competition===competition) || null;
+}
+
 function decodeClupikHTML_(text) {
   return String(text).replace(/&amp;/gi,'&').replace(/&nbsp;/gi,' ')
     .replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'")
@@ -73,6 +84,8 @@ function clupikResolveDate_(text,receivedAtMs,reference,knownTemplate) {
 }
 
 function clupikCategory_(competition,home,away) {
+  const cup=aeseCupByCompetition_(competition);
+  if (cup) return cup.category;
   let category=obtenerCategoriaCorta_(competition).replace(/MIXTE/i,'MIXTO');
   const aeseTeam=/SANTA EUL|\bAESE\b/i.test(home)?home:away;
   if (!/\s[AB]$/.test(category) && /\s([AB])$/.test(aeseTeam)) category+=' '+aeseTeam.match(/\s([AB])$/)[1];
@@ -102,7 +115,10 @@ function parseClupikNotice_(message,options) {
   const subject=message.getSubject();
   const ti=blocks.findIndex(b=>/^\d{1,2}:\d{2}$/.test(b));
   const di=blocks.findIndex(b=>/^\d{2}\/\d{2}\/\d{4}$/.test(b));
-  const competition=blocks.find(b=>/LLIGA CATALANA/i.test(b));
+  // Copa autorizada: el torneo del enlace Y el nombre exacto de la competición (aeseCupByCompetition_ no deja pasar otro).
+  const cup=AESE_CLUPIK_CUPS[String(identity.tournament_id)];
+  const competition=cup && blocks.includes(cup.competition) ? cup.competition : blocks.find(b=>/LLIGA CATALANA/i.test(b));
+  const cupField=cup && competition===cup.competition ? {competition} : {};
   const stamp={received_at:message.getDate().toISOString(), message_id:message.getId()};
   if (ti<0 && di<0 && /nuevo partido|new match|nou partit|partit nou/i.test(subject)) {
     // Un partido se crea antes de tener fecha (auditoría del 18/10/2026: 87 avisos así, sin hora, fecha ni
@@ -112,7 +128,7 @@ function parseClupikNotice_(message,options) {
     const home=colon>=2?clupikTeamLabel_(blocks[colon-2],competition):'', away=colon>=0?clupikTeamLabel_(blocks[colon+1],competition):'';
     if (!competition || !/SANTA EUL|\bAESE\b/i.test(home+' '+away)) throw Error('Equipos o competición Clupik inválidos');
     return Object.assign(identity,{undated:true,category:clupikCategory_(competition,home,away),home_team:home,away_team:away,
-      round_name:blocks[colon-1]||'',status:'undated'},stamp);
+      round_name:blocks[colon-1]||'',status:'undated'},cupField,stamp);
   }
   if (ti<0 || di<0) throw Error('No se pudieron localizar los datos principales del partido');
   const home=clupikTeamLabel_(blocks[ti+1],competition), away=clupikTeamLabel_(blocks[di+1],competition);
@@ -134,7 +150,7 @@ function parseClupikNotice_(message,options) {
     round_name:blocks.slice(ti+2,di).find(b=>/Jornada/i.test(b))||'',
     start:Utilities.formatDate(start,'Europe/Madrid',"yyyy-MM-dd'T'HH:mm:ssXXX"),
     date_resolution:date.how,
-    status:cancelled?'cancelled':tentative?'tentative':'confirmed'},stamp);
+    status:cancelled?'cancelled':tentative?'tentative':'confirmed'},cupField,stamp);
 }
 
 // Lo que ya se sabe de la fecha de un partido, por orden de fiabilidad: paquete oficial,
