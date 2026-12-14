@@ -1,7 +1,7 @@
 {
   "source": "data/actawp_matches.json",
   "snapshot_sha256": "7f1c59dcf4fbde8e2080c40388c86fca563cabf64c77b0e3073c187c864e2c52",
-  "total": 118,
+  "total": 120,
   "timeZone": "Europe/Madrid",
   "last_complete_export_at": "2026-11-13T14:49:25.916499+00:00",
   "freshness_policy": {
@@ -86,7 +86,7 @@
     {
       "name": "Alevín Mixto A",
       "slug": "alevin-mixto-a",
-      "count": 8,
+      "count": 10,
       "url": "https://algar78.github.io/aese-waterpolo/calendars/alevin-mixto-a.ics"
     },
     {
@@ -176,23 +176,14 @@
       "1339811:145939074",
       "1339811:145939078",
       "1339811:145939097",
-      "1339811:145939106"
+      "1339811:145939106",
+      "1344940:145986228",
+      "1344940:145986229"
     ],
     "discordant": [
       "1339810:145609026"
     ],
-    "skipped": [
-      {
-        "identity": "1344940:145986228",
-        "reason": "torneo que el snapshot no publica",
-        "kind": "fuera-de-alcance"
-      },
-      {
-        "identity": "1344940:145986229",
-        "reason": "torneo que el snapshot no publica",
-        "kind": "fuera-de-alcance"
-      }
-    ],
+    "skipped": [],
     "retained": [],
     "attention": []
   }

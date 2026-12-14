@@ -456,6 +456,32 @@
       "round_name": "Jornada 10",
       "status": "confirmed",
       "url": "https://actawp.natacio.cat/ca/tournament/1339811/match/145939106/results"
+    },
+    {
+      "category": "Alevín Mixto A",
+      "tournament_id": 1344940,
+      "match_id": 145986228,
+      "home_team": "C.N. BARCELONA",
+      "away_team": "A.E. SANTA EULÀLIA",
+      "start": "2026-12-28T11:00:00+01:00",
+      "venue": "375 - Sabadell, CN - Can Llong - 50m coberta",
+      "round_name": "Jornada 1",
+      "status": "confirmed",
+      "competition": "OPEN TURBO CHRISTMAS CUP ALEVI MIXT 2026/2027",
+      "url": "https://actawp.natacio.cat/ca/tournament/1344940/match/145986228/results"
+    },
+    {
+      "category": "Alevín Mixto A",
+      "tournament_id": 1344940,
+      "match_id": 145986229,
+      "home_team": "A.E. SANTA EULÀLIA",
+      "away_team": "C.N. SANT FELIU",
+      "start": "2026-12-28T12:45:00+01:00",
+      "venue": "375 - Sabadell, CN - Can Llong - 50m coberta",
+      "round_name": "Jornada 2",
+      "status": "confirmed",
+      "competition": "OPEN TURBO CHRISTMAS CUP ALEVI MIXT 2026/2027",
+      "url": "https://actawp.natacio.cat/ca/tournament/1344940/match/145986229/results"
     }
   ]
 }

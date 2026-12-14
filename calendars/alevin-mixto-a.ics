@@ -138,4 +138,38 @@ DESCRIPTION:Horario Europe/Madrid. Fuente: ActaWP\nhttps://actawp.natacio.c
 URL:https://actawp.natacio.cat/ca/tournament/1339810/match/145791169/result
  s
 END:VEVENT
+BEGIN:VEVENT
+UID:actawp-1344940-145986228@aese-waterpolo
+DTSTAMP:20261214T222126Z
+DTSTART:20261228T100000Z
+SEQUENCE:0
+LAST-MODIFIED:20261214T222126Z
+STATUS:CONFIRMED
+SUMMARY:Alevín Mixto A: C.N. BARCELONA — A.E. SANTA EULÀLIA
+LOCATION:375 - Sabadell\, CN - Can Llong - 50m coberta
+DESCRIPTION:Horario Europe/Madrid. Fuente: ActaWP\nhttps://actawp.natacio.c
+ at/ca/tournament/1344940/match/145986228/results\nCompetición: OPEN TURBO
+  CHRISTMAS CUP ALEVI MIXT 2026/2027\nEstado: confirmed\nGoogle Maps: https
+ ://www.google.com/maps/search/?api=1&query=Club%20Nataci%C3%B3%20Sabadell%
+ 20Can%20Llong%2C%20Carrer%20de%20Budapest%201%2C%2008206%20Sabadell
+URL:https://actawp.natacio.cat/ca/tournament/1344940/match/145986228/result
+ s
+END:VEVENT
+BEGIN:VEVENT
+UID:actawp-1344940-145986229@aese-waterpolo
+DTSTAMP:20261214T222126Z
+DTSTART:20261228T114500Z
+SEQUENCE:0
+LAST-MODIFIED:20261214T222126Z
+STATUS:CONFIRMED
+SUMMARY:Alevín Mixto A: A.E. SANTA EULÀLIA — C.N. SANT FELIU
+LOCATION:375 - Sabadell\, CN - Can Llong - 50m coberta
+DESCRIPTION:Horario Europe/Madrid. Fuente: ActaWP\nhttps://actawp.natacio.c
+ at/ca/tournament/1344940/match/145986229/results\nCompetición: OPEN TURBO
+  CHRISTMAS CUP ALEVI MIXT 2026/2027\nEstado: confirmed\nGoogle Maps: https
+ ://www.google.com/maps/search/?api=1&query=Club%20Nataci%C3%B3%20Sabadell%
+ 20Can%20Llong%2C%20Carrer%20de%20Budapest%201%2C%2008206%20Sabadell
+URL:https://actawp.natacio.cat/ca/tournament/1344940/match/145986229/result
+ s
+END:VEVENT
 END:VCALENDAR
