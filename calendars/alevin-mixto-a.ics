@@ -172,4 +172,168 @@ DESCRIPTION:Horario Europe/Madrid. Fuente: ActaWP\nhttps://actawp.natacio.c
 URL:https://actawp.natacio.cat/ca/tournament/1344940/match/145986229/result
  s
 END:VEVENT
+BEGIN:VEVENT
+UID:actawp-1339810-146008022@aese-waterpolo
+DTSTAMP:20261222T201153Z
+DTSTART:20270109T080000Z
+SEQUENCE:0
+LAST-MODIFIED:20261222T201153Z
+STATUS:CONFIRMED
+SUMMARY:Alevín Mixto A: C.N. RUBÍ A — A.E. SANTA EULÀLIA A
+LOCATION:186 - Rubí\, CN - Can Rosés
+DESCRIPTION:Horario Europe/Madrid. Fuente: ActaWP\nhttps://actawp.natacio.c
+ at/ca/tournament/1339810/match/146008022/results\nEstado: confirmed\nGoogl
+ e Maps: https://www.google.com/maps/search/?api=1&query=Club%20Nataci%C3%B
+ 3%20Rub%C3%AD%20Can%20Ros%C3%A9s%2C%20Rub%C3%AD
+URL:https://actawp.natacio.cat/ca/tournament/1339810/match/146008022/result
+ s
+END:VEVENT
+BEGIN:VEVENT
+UID:actawp-1339810-146008031@aese-waterpolo
+DTSTAMP:20261222T201153Z
+DTSTART:20270123T141500Z
+SEQUENCE:0
+LAST-MODIFIED:20261222T201153Z
+STATUS:CONFIRMED
+SUMMARY:Alevín Mixto A: C.N. TERRASSA A — A.E. SANTA EULÀLIA A
+LOCATION:163 - Terrassa C.N.
+DESCRIPTION:Horario Europe/Madrid. Fuente: ActaWP\nhttps://actawp.natacio.c
+ at/ca/tournament/1339810/match/146008031/results\nEstado: confirmed\nGoogl
+ e Maps: https://www.google.com/maps/search/?api=1&query=Club%20Nataci%C3%B
+ 3%20Terrassa%2C%20Avinguda%20Abat%20Marcet%2C%20Terrassa
+URL:https://actawp.natacio.cat/ca/tournament/1339810/match/146008031/result
+ s
+END:VEVENT
+BEGIN:VEVENT
+UID:actawp-1339810-146008036@aese-waterpolo
+DTSTAMP:20261222T201153Z
+DTSTART:20270206T150000Z
+SEQUENCE:0
+LAST-MODIFIED:20261222T201153Z
+STATUS:CONFIRMED
+SUMMARY:Alevín Mixto A: C.N. PREMIÀ — A.E. SANTA EULÀLIA A
+LOCATION:181 - Premia\, CN
+DESCRIPTION:Horario Europe/Madrid. Fuente: ActaWP\nhttps://actawp.natacio.c
+ at/ca/tournament/1339810/match/146008036/results\nEstado: confirmed\nGoogl
+ e Maps: https://www.google.com/maps/search/?api=1&query=Club%20Nataci%C3%B
+ 3%20Premi%C3%A0%2C%20Francesc%20Mas%20Abril%2013%2C%20Premi%C3%A0%20de%20M
+ ar
+URL:https://actawp.natacio.cat/ca/tournament/1339810/match/146008036/result
+ s
+END:VEVENT
+BEGIN:VEVENT
+UID:actawp-1339810-146008039@aese-waterpolo
+DTSTAMP:20261222T201153Z
+DTSTART:20270213T162000Z
+SEQUENCE:0
+LAST-MODIFIED:20261222T201153Z
+STATUS:CONFIRMED
+SUMMARY:Alevín Mixto A: A.E. SANTA EULÀLIA A — C.N. MOLINS DE REI
+LOCATION:228 - Santa Eulàlia\, AE
+DESCRIPTION:Horario Europe/Madrid. Fuente: ActaWP\nhttps://actawp.natacio.c
+ at/ca/tournament/1339810/match/146008039/results\nEstado: confirmed\nGoogl
+ e Maps: https://www.google.com/maps/search/?api=1&query=Poliesportiu%20Mun
+ icipal%20Santa%20Eul%C3%A0lia%2C%20Jacint%20Verdaguer%2015%2C%20L'Hospital
+ et%20de%20Llobregat
+URL:https://actawp.natacio.cat/ca/tournament/1339810/match/146008039/result
+ s
+END:VEVENT
+BEGIN:VEVENT
+UID:actawp-1339810-146008041@aese-waterpolo
+DTSTAMP:20261222T201153Z
+DTSTART:20270220T143000Z
+SEQUENCE:0
+LAST-MODIFIED:20261222T201153Z
+STATUS:CONFIRMED
+SUMMARY:Alevín Mixto A: C.N. SANT ANDREU A — A.E. SANTA EULÀLIA A
+LOCATION:297 - Sant Andreu\, CN - Trinitat Vella
+DESCRIPTION:Horario Europe/Madrid. Fuente: ActaWP\nhttps://actawp.natacio.c
+ at/ca/tournament/1339810/match/146008041/results\nEstado: confirmed\nGoogl
+ e Maps: https://www.google.com/maps/search/?api=1&query=CEM%20Trinitat%20V
+ ella%2C%20Barcelona
+URL:https://actawp.natacio.cat/ca/tournament/1339810/match/146008041/result
+ s
+END:VEVENT
+BEGIN:VEVENT
+UID:actawp-1339810-146008055@aese-waterpolo
+DTSTAMP:20261222T201153Z
+DTSTART:20270403T150000Z
+SEQUENCE:0
+LAST-MODIFIED:20261222T201153Z
+STATUS:CONFIRMED
+SUMMARY:Alevín Mixto A: C.N. MATARÓ A — A.E. SANTA EULÀLIA A
+LOCATION:259 - Mataró\, CN - Joan Serra - 25m coberta
+DESCRIPTION:Horario Europe/Madrid. Fuente: ActaWP\nhttps://actawp.natacio.c
+ at/ca/tournament/1339810/match/146008055/results\nEstado: confirmed\nGoogl
+ e Maps: https://www.google.com/maps/search/?api=1&query=Centre%20Nataci%C3
+ %B3%20Matar%C3%B3%20Complex%20Joan%20Serra%2C%20Passeig%20del%20Callao%2C%
+ 20Matar%C3%B3
+URL:https://actawp.natacio.cat/ca/tournament/1339810/match/146008055/result
+ s
+END:VEVENT
+BEGIN:VEVENT
+UID:actawp-1339810-146008059@aese-waterpolo
+DTSTAMP:20261222T201153Z
+DTSTART:20270410T152000Z
+SEQUENCE:0
+LAST-MODIFIED:20261222T201153Z
+STATUS:CONFIRMED
+SUMMARY:Alevín Mixto A: A.E. SANTA EULÀLIA A — C.N. TERRASSA A
+LOCATION:228 - Santa Eulàlia\, AE
+DESCRIPTION:Horario Europe/Madrid. Fuente: ActaWP\nhttps://actawp.natacio.c
+ at/ca/tournament/1339810/match/146008059/results\nEstado: confirmed\nGoogl
+ e Maps: https://www.google.com/maps/search/?api=1&query=Poliesportiu%20Mun
+ icipal%20Santa%20Eul%C3%A0lia%2C%20Jacint%20Verdaguer%2015%2C%20L'Hospital
+ et%20de%20Llobregat
+URL:https://actawp.natacio.cat/ca/tournament/1339810/match/146008059/result
+ s
+END:VEVENT
+BEGIN:VEVENT
+UID:actawp-1339810-146008064@aese-waterpolo
+DTSTAMP:20261222T201153Z
+DTSTART:20270417T152000Z
+SEQUENCE:0
+LAST-MODIFIED:20261222T201153Z
+STATUS:CONFIRMED
+SUMMARY:Alevín Mixto A: A.E. SANTA EULÀLIA A — C.N. PREMIÀ
+LOCATION:228 - Santa Eulàlia\, AE
+DESCRIPTION:Horario Europe/Madrid. Fuente: ActaWP\nhttps://actawp.natacio.c
+ at/ca/tournament/1339810/match/146008064/results\nEstado: confirmed\nGoogl
+ e Maps: https://www.google.com/maps/search/?api=1&query=Poliesportiu%20Mun
+ icipal%20Santa%20Eul%C3%A0lia%2C%20Jacint%20Verdaguer%2015%2C%20L'Hospital
+ et%20de%20Llobregat
+URL:https://actawp.natacio.cat/ca/tournament/1339810/match/146008064/result
+ s
+END:VEVENT
+BEGIN:VEVENT
+UID:actawp-1339810-146008067@aese-waterpolo
+DTSTAMP:20261222T201153Z
+DTSTART:20270424T070000Z
+SEQUENCE:0
+LAST-MODIFIED:20261222T201153Z
+STATUS:CONFIRMED
+SUMMARY:Alevín Mixto A: C.N. MOLINS DE REI — A.E. SANTA EULÀLIA A
+LOCATION:170 - Molins De Rei\, CN
+DESCRIPTION:Horario Europe/Madrid. Fuente: ActaWP\nhttps://actawp.natacio.c
+ at/ca/tournament/1339810/match/146008067/results\nEstado: confirmed
+URL:https://actawp.natacio.cat/ca/tournament/1339810/match/146008067/result
+ s
+END:VEVENT
+BEGIN:VEVENT
+UID:actawp-1339810-146008069@aese-waterpolo
+DTSTAMP:20261222T201153Z
+DTSTART:20270508T152000Z
+SEQUENCE:0
+LAST-MODIFIED:20261222T201153Z
+STATUS:CONFIRMED
+SUMMARY:Alevín Mixto A: A.E. SANTA EULÀLIA A — C.N. SANT ANDREU A
+LOCATION:228 - Santa Eulàlia\, AE
+DESCRIPTION:Horario Europe/Madrid. Fuente: ActaWP\nhttps://actawp.natacio.c
+ at/ca/tournament/1339810/match/146008069/results\nEstado: confirmed\nGoogl
+ e Maps: https://www.google.com/maps/search/?api=1&query=Poliesportiu%20Mun
+ icipal%20Santa%20Eul%C3%A0lia%2C%20Jacint%20Verdaguer%2015%2C%20L'Hospital
+ et%20de%20Llobregat
+URL:https://actawp.natacio.cat/ca/tournament/1339810/match/146008069/result
+ s
+END:VEVENT
 END:VCALENDAR

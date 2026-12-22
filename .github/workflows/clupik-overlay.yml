@@ -53,6 +53,11 @@ jobs:
         # Después de publicar: los demás partidos ya están al día; este paso solo se pone en rojo para que GitHub avise por correo.
         if: ${{ !cancelled() && steps.read.outputs.configured == 'true' }}
         run: node scripts/clupik-overlay.mjs --report
+      - name: Avisar si no se ha podido leer el calendario general
+        if: ${{ !cancelled() && steps.read.outputs.calendar_error == 'true' }}
+        run: |
+          echo '::error::Apps Script no ha podido leer el Google Calendar general: un partido añadido a mano podría faltar en los .ics. Los avisos de Clupik sí se han aplicado.'
+          exit 1
       - name: Avisar si Apps Script lleva horas sin leer el correo de Clupik
         if: ${{ !cancelled() && steps.read.outputs.alert == 'true' }}
         run: |

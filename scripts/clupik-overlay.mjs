@@ -28,6 +28,20 @@ export const REMINDER_UTC_HOUR = 6;             // y, mientras siga sin resolver
 
 const byIdentity = (a, b) => a.tournament_id - b.tournament_id || a.match_id - b.match_id;
 
+// Partidos que alguien añadió a mano al Google Calendar general (con su ACTAWP_MATCH_ID) y que no tienen aviso de Clupik. Hasta el
+// 22/12/2026 esos partidos se veían en el calendario general y no llegaban a los .ics. El punto de lectura los sirve aparte.
+export function calendarNotices(fetched) {
+  if (fetched.calendar_matches === undefined) return {entries: [], rejected: [], supported: false};     // punto de lectura de una versión anterior
+  if (!Array.isArray(fetched.calendar_matches)) throw Error('calendar_matches inválido: se conservan los feeds');
+  const bad = [], good = [];
+  for (const item of fetched.calendar_matches) {
+    if (item && typeof item === 'object' && item.error !== undefined) bad.push({identity: `${item.tournament_id}:${item.match_id}`, reason: String(item.error).slice(0, 200)});
+    else good.push(item && typeof item === 'object' ? {...item, origin: 'calendar'} : item);
+  }
+  const parsed = parseOverlay({schema_version: 1, notices: good});
+  return {entries: parsed.entries, rejected: [...bad, ...parsed.rejected].map(item => ({...item, reason: 'evento del calendario general: ' + item.reason})), supported: true};
+}
+
 export function mergeOverlay(current, fetched) {
   const stored = parseOverlay(current);
   if (stored.rejected.length) throw Error('El fichero guardado tiene avisos inválidos: ' + JSON.stringify(stored.rejected));
@@ -35,9 +49,15 @@ export function mergeOverlay(current, fetched) {
   const merged = new Map(stored.entries.map(entry => [uid(entry), entry]));
   for (const entry of incoming.entries) {
     const old = merged.get(uid(entry));
-    if (!old || Date.parse(entry.received_at) >= Date.parse(old.received_at)) merged.set(uid(entry), entry);
+    // Un aviso de Clupik sustituye siempre a lo que se anotó a mano, aunque el evento se tocara después.
+    if (!old || old.origin === 'calendar' || Date.parse(entry.received_at) >= Date.parse(old.received_at)) merged.set(uid(entry), entry);
   }
-  return {notices: [...merged.values()].sort(byIdentity), rejected: incoming.rejected};
+  const manual = calendarNotices(fetched);
+  for (const entry of manual.entries) {
+    const old = merged.get(uid(entry));
+    if (!old || (old.origin === 'calendar' && Date.parse(entry.received_at) >= Date.parse(old.received_at))) merged.set(uid(entry), entry);
+  }
+  return {notices: [...merged.values()].sort(byIdentity), rejected: [...incoming.rejected, ...manual.rejected]};
 }
 
 // Devuelve lo que hay que hacer sin tocar disco ni red; `run` lo ejecuta.
@@ -71,8 +91,8 @@ export function plan({current, fetched, now}) {
 // ¿Hay que avisar por correo de lo que el generador no ha podido aplicar? Se avisa en la misma pasada en que aparece y, mientras
 // siga sin resolver, una vez al día. Un workflow en rojo es lo que GitHub envía por correo al mantenedor.
 export const kindText = {
-  'aviso-ilegible': 'aviso de Clupik que no se puede leer: su cambio NO está en los .ics',
-  'aviso-no-valido': 'aviso de Clupik no válido: su cambio NO está en los .ics',
+  'aviso-ilegible': 'aviso de Clupik o evento del calendario que no se puede leer: su cambio NO está en los .ics',
+  'aviso-no-valido': 'aviso de Clupik o evento del calendario no válido: su cambio NO está en los .ics',
   'partido-retenido': 'partido conservado tal y como estaba publicado porque su aviso ya no es válido'
 };
 export function attentionAlert({attention, now}) {
@@ -127,14 +147,19 @@ export async function run({root = new URL('../', import.meta.url), now = Date.no
   let pending = false;
   try { pending = (JSON.parse(readFileSync(new URL('calendars/index.json', root), 'utf8')).clupik_overlay?.attention ?? []).length > 0; } catch (_) {}
   const regenerate = result.changed || result.rejectedChanged || pending;
+  // Mientras el calendario general no se pueda leer, un partido añadido a mano podría faltar en los .ics: se avisa después de publicar.
+  const calendarError = fetched.calendar_error === true;
+  if (calendarError) log('::warning::Apps Script no ha podido leer el Google Calendar general: los partidos añadidos a mano no se han comprobado.');
+  else if (fetched.calendar_matches === undefined) log('::warning::El punto de lectura desplegado no incluye los partidos añadidos a mano al Google Calendar (docs/audit-2026-10-18.md §22).');
+  if (Number.isSafeInteger(fetched.calendar_unmarked) && fetched.calendar_unmarked > 0) log(`::warning::${fetched.calendar_unmarked} evento(s) del calendario general sin ACTAWP_MATCH_ID: no se pueden llevar a los .ics.`);
   if (result.stale) log(`::warning::Apps Script no ha terminado de leer el correo de Clupik desde ${result.lastScan ? new Date(result.lastScan).toISOString() : 'nunca'}.`);
-  return {configured: true, changed: result.changed, regenerate, alert: result.alert, stale: result.stale};
+  return {configured: true, changed: result.changed, regenerate, alert: result.alert, stale: result.stale, calendarError};
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (process.argv.includes('--report')) {
     try { process.exit(report().alert ? 1 : 0); } catch (error) { console.log('::error::' + error.message); process.exit(1); }
   } else run().then(result => {
-    if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `configured=${result.configured}\nchanged=${result.changed}\nregenerate=${result.regenerate}\nalert=${result.alert}\n`);
+    if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `configured=${result.configured}\nchanged=${result.changed}\nregenerate=${result.regenerate}\nalert=${result.alert}\ncalendar_error=${result.calendarError === true}\n`);
   }).catch(error => { console.log('::error::' + error.message); process.exit(1); });
 }
