@@ -97,6 +97,11 @@ export function parseOverlay(document) {
         entry.competition = raw.competition;
       }
       if (raw.acknowledged_snapshot !== undefined) entry.acknowledged_snapshot = raw.acknowledged_snapshot;
+      // «calendar»: el partido no viene de un aviso de Clupik, sino de un evento añadido a mano al Google Calendar general.
+      if (raw.origin !== undefined) {
+        if (raw.origin !== 'calendar') throw Error('campo origin inválido');
+        entry.origin = raw.origin;
+      }
       entries.push(entry);
     } catch (error) { rejected.push({identity: raw && raw.tournament_id !== undefined ? `${raw.tournament_id}:${raw.match_id}` : '?', reason: error.message}); }
   }
@@ -119,6 +124,8 @@ export function applyOverlay(matches, status, overlay, memory = {}) {
     try {
       const base = byUid.get(id);
       if (base) {
+        // El calendario general se concilia con el snapshot: un evento a mano nunca cambia un partido que ActaWP ya trae.
+        if (notice.origin === 'calendar') continue;
         const received = Date.parse(notice.received_at);
         const agrees = agreeKeys.every(key => base[key] === notice[key]) && (base.status || 'confirmed') === notice.status;
         let disagrees = false;
@@ -143,7 +150,8 @@ export function applyOverlay(matches, status, overlay, memory = {}) {
           // puede servirlo sin el campo `competition`, y entonces se toma de la tabla.
           if ((notice.competition !== undefined && notice.competition !== cup.competition) || notice.category !== cup.category) throw Error('competición o categoría que no son las autorizadas para el torneo ' + notice.tournament_id);
         } else {
-          if (!here) throw Object.assign(Error('torneo que el snapshot no publica'), {scope: true});
+          // Un evento a mano está en el calendario de esta temporada: si no se puede publicar, hay que decirlo y no descartarlo en silencio.
+          if (!here) throw Object.assign(Error('torneo que el snapshot no publica'), {scope: notice.origin !== 'calendar'});
           if (!here.has(notice.category)) throw Error('categoría que el snapshot no publica en este torneo');
         }
         added.push(take(id, {category: notice.category, tournament_id: notice.tournament_id, match_id: notice.match_id, home_team: notice.home_team, away_team: notice.away_team,
