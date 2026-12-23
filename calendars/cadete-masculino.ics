@@ -175,15 +175,18 @@ URL:https://actawp.natacio.cat/ca/tournament/1339808/match/146008273/result
 END:VEVENT
 BEGIN:VEVENT
 UID:actawp-1339808-146008276@aese-waterpolo
-DTSTAMP:20261223T075707Z
+DTSTAMP:20261223T082940Z
 DTSTART:20270313T170000Z
-SEQUENCE:0
-LAST-MODIFIED:20261223T075707Z
+SEQUENCE:1
+LAST-MODIFIED:20261223T082940Z
 STATUS:CONFIRMED
 SUMMARY:Cadete Masculino: C.N. IGUALADA — A.E. SANTA EULÀLIA
 LOCATION:176 - Igualada\, CN - Les Comes
 DESCRIPTION:Horario Europe/Madrid. Fuente: ActaWP\nhttps://actawp.natacio.c
- at/ca/tournament/1339808/match/146008276/results\nEstado: confirmed
+ at/ca/tournament/1339808/match/146008276/results\nEstado: confirmed\nGoogl
+ e Maps: https://www.google.com/maps/search/?api=1&query=Piscina%20Les%20Co
+ mes%2C%20Carrer%20de%20Carles%20Riba%2C%2008700%20Igualada\n¡Ojo\, verifi
+ car piscina!
 URL:https://actawp.natacio.cat/ca/tournament/1339808/match/146008276/result
  s
 END:VEVENT

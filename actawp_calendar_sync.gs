@@ -81,6 +81,8 @@ function actaWPMapsURL_(venue) {
   if (!entry || !entry.query || !/^https:\/\//.test(entry.source)) throw new Error('Sede sin verificar: ' + venue);
   return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(entry.query);
 }
+// Dirección localizada pero sin confirmar por el club ("check": true en data/venues.json): enlace de Maps y este aviso.
+const AESE_VENUE_NOTE = '¡Ojo, verificar piscina!';
 // Una sede sin verificar no retrasa un partido de Clupik: se publica con el nombre de la sede y sin enlace de Maps.
 function actaWPVenueVerified_(venue) {
   const entry = ACTAWP_VENUES[venue];
@@ -256,7 +258,7 @@ function buildActaWPDescription_(match) {
     'Piscina: ' + (match.venue || ''),
     'ActaWP: ' + (match.url || ''),
     'Estado: ' + (match.status || 'confirmed')
-  ], actaWPVenueVerified_(match.venue) ? ['Google Maps: ' + actaWPMapsURL_(match.venue)] : [],
+  ], actaWPVenueVerified_(match.venue) ? ['Google Maps: ' + actaWPMapsURL_(match.venue)].concat(ACTAWP_VENUES[match.venue].check === true ? [AESE_VENUE_NOTE] : []) : [],
     ['', 'Evento sincronizado automáticamente desde ActaWP.']).join('\n');
 }
 
