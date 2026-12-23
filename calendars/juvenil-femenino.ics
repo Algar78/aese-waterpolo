@@ -140,6 +140,54 @@ URL:https://actawp.natacio.cat/ca/tournament/1339811/match/145939078/result
  s
 END:VEVENT
 BEGIN:VEVENT
+UID:actawp-1339811-145939083@aese-waterpolo
+DTSTAMP:20261223T075707Z
+DTSTART:20270117T111000Z
+SEQUENCE:0
+LAST-MODIFIED:20261223T075707Z
+STATUS:CONFIRMED
+SUMMARY:Juvenil Femenino: A.E. SANTA EULÀLIA — C.N. SANT ANDREU
+LOCATION:228 - Santa Eulàlia\, AE
+DESCRIPTION:Horario Europe/Madrid. Fuente: ActaWP\nhttps://actawp.natacio.c
+ at/ca/tournament/1339811/match/145939083/results\nEstado: confirmed\nGoogl
+ e Maps: https://www.google.com/maps/search/?api=1&query=Poliesportiu%20Mun
+ icipal%20Santa%20Eul%C3%A0lia%2C%20Jacint%20Verdaguer%2015%2C%20L'Hospital
+ et%20de%20Llobregat
+URL:https://actawp.natacio.cat/ca/tournament/1339811/match/145939083/result
+ s
+END:VEVENT
+BEGIN:VEVENT
+UID:actawp-1339811-145939087@aese-waterpolo
+DTSTAMP:20261223T075707Z
+DTSTART:20270131T110000Z
+SEQUENCE:0
+LAST-MODIFIED:20261223T075707Z
+STATUS:CONFIRMED
+SUMMARY:Juvenil Femenino: C.N. MOLINS DE REI — A.E. SANTA EULÀLIA
+LOCATION:170 - Molins De Rei\, CN
+DESCRIPTION:Horario Europe/Madrid. Fuente: ActaWP\nhttps://actawp.natacio.c
+ at/ca/tournament/1339811/match/145939087/results\nEstado: confirmed
+URL:https://actawp.natacio.cat/ca/tournament/1339811/match/145939087/result
+ s
+END:VEVENT
+BEGIN:VEVENT
+UID:actawp-1339811-145939093@aese-waterpolo
+DTSTAMP:20261223T075707Z
+DTSTART:20270221T111000Z
+SEQUENCE:0
+LAST-MODIFIED:20261223T075707Z
+STATUS:CONFIRMED
+SUMMARY:Juvenil Femenino: A.E. SANTA EULÀLIA — C.N. MATARÓ
+LOCATION:228 - Santa Eulàlia\, AE
+DESCRIPTION:Horario Europe/Madrid. Fuente: ActaWP\nhttps://actawp.natacio.c
+ at/ca/tournament/1339811/match/145939093/results\nEstado: confirmed\nGoogl
+ e Maps: https://www.google.com/maps/search/?api=1&query=Poliesportiu%20Mun
+ icipal%20Santa%20Eul%C3%A0lia%2C%20Jacint%20Verdaguer%2015%2C%20L'Hospital
+ et%20de%20Llobregat
+URL:https://actawp.natacio.cat/ca/tournament/1339811/match/145939093/result
+ s
+END:VEVENT
+BEGIN:VEVENT
 UID:actawp-1339811-145939097@aese-waterpolo
 DTSTAMP:20261201T130856Z
 DTSTART:20270214T095000Z
@@ -154,6 +202,22 @@ DESCRIPTION:Horario Europe/Madrid. Fuente: ActaWP\nhttps://actawp.natacio.c
  icipal%20Santa%20Eul%C3%A0lia%2C%20Jacint%20Verdaguer%2015%2C%20L'Hospital
  et%20de%20Llobregat
 URL:https://actawp.natacio.cat/ca/tournament/1339811/match/145939097/result
+ s
+END:VEVENT
+BEGIN:VEVENT
+UID:actawp-1339811-145939102@aese-waterpolo
+DTSTAMP:20261223T075707Z
+DTSTART:20270314T080000Z
+SEQUENCE:0
+LAST-MODIFIED:20261223T075707Z
+STATUS:CONFIRMED
+SUMMARY:Juvenil Femenino: C.N. BADIA — A.E. SANTA EULÀLIA
+LOCATION:195 - Badia\, CN - 25m
+DESCRIPTION:Horario Europe/Madrid. Fuente: ActaWP\nhttps://actawp.natacio.c
+ at/ca/tournament/1339811/match/145939102/results\nEstado: confirmed\nGoogl
+ e Maps: https://www.google.com/maps/search/?api=1&query=Club%20Nataci%C3%B
+ 3%20Badia%2C%20Avinguda%20de%20la%20Plata%2C%20Badia%20del%20Vall%C3%A8s
+URL:https://actawp.natacio.cat/ca/tournament/1339811/match/145939102/result
  s
 END:VEVENT
 BEGIN:VEVENT
@@ -172,6 +236,53 @@ DESCRIPTION:Horario Europe/Madrid. Fuente: ActaWP\nhttps://actawp.natacio.c
  icipal%20Santa%20Eul%C3%A0lia%2C%20Jacint%20Verdaguer%2015%2C%20L'Hospital
  et%20de%20Llobregat
 URL:https://actawp.natacio.cat/ca/tournament/1339811/match/145939106/result
+ s
+END:VEVENT
+BEGIN:VEVENT
+UID:actawp-1339811-145939111@aese-waterpolo
+DTSTAMP:20261223T075707Z
+DTSTART:20270411T070000Z
+SEQUENCE:0
+LAST-MODIFIED:20261223T075707Z
+STATUS:CONFIRMED
+SUMMARY:Juvenil Femenino: C.N. SANT ANDREU — A.E. SANTA EULÀLIA
+LOCATION:164 - St Andreu\, CN (25 M.)
+DESCRIPTION:Horario Europe/Madrid. Fuente: ActaWP\nhttps://actawp.natacio.c
+ at/ca/tournament/1339811/match/145939111/results\nEstado: confirmed\nGoogl
+ e Maps: https://www.google.com/maps/search/?api=1&query=CEM%20Sant%20Andre
+ u%20La%20Sagrera%2C%20Santa%20Coloma%2025%2C%20Barcelona
+URL:https://actawp.natacio.cat/ca/tournament/1339811/match/145939111/result
+ s
+END:VEVENT
+BEGIN:VEVENT
+UID:actawp-1339811-145939115@aese-waterpolo
+DTSTAMP:20261223T075707Z
+DTSTART:20270425T101000Z
+SEQUENCE:0
+LAST-MODIFIED:20261223T075707Z
+STATUS:CONFIRMED
+SUMMARY:Juvenil Femenino: A.E. SANTA EULÀLIA — C.N. MOLINS DE REI
+LOCATION:228 - Santa Eulàlia\, AE
+DESCRIPTION:Horario Europe/Madrid. Fuente: ActaWP\nhttps://actawp.natacio.c
+ at/ca/tournament/1339811/match/145939115/results\nEstado: confirmed\nGoogl
+ e Maps: https://www.google.com/maps/search/?api=1&query=Poliesportiu%20Mun
+ icipal%20Santa%20Eul%C3%A0lia%2C%20Jacint%20Verdaguer%2015%2C%20L'Hospital
+ et%20de%20Llobregat
+URL:https://actawp.natacio.cat/ca/tournament/1339811/match/145939115/result
+ s
+END:VEVENT
+BEGIN:VEVENT
+UID:actawp-1339811-145939121@aese-waterpolo
+DTSTAMP:20261223T075707Z
+DTSTART:20270516T070000Z
+SEQUENCE:0
+LAST-MODIFIED:20261223T075707Z
+STATUS:CONFIRMED
+SUMMARY:Juvenil Femenino: C.N. MATARÓ — A.E. SANTA EULÀLIA
+LOCATION:373 - Mataró\, CN - Joan Serra - 50m descoberta
+DESCRIPTION:Horario Europe/Madrid. Fuente: ActaWP\nhttps://actawp.natacio.c
+ at/ca/tournament/1339811/match/145939121/results\nEstado: confirmed
+URL:https://actawp.natacio.cat/ca/tournament/1339811/match/145939121/result
  s
 END:VEVENT
 END:VCALENDAR

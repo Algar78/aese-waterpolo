@@ -206,6 +206,102 @@
       "url": "https://actawp.natacio.cat/ca/tournament/1339808/match/145814540/results"
     },
     {
+      "category": "Cadete Masculino",
+      "tournament_id": 1339808,
+      "match_id": 146008258,
+      "home_team": "A.E. SANTA EULÀLIA",
+      "away_team": "C.N. BANYOLES",
+      "start": "2027-01-16T18:40:00+01:00",
+      "venue": "228 - Santa Eulàlia, AE",
+      "round_name": "Jornada 1",
+      "status": "confirmed",
+      "url": "https://actawp.natacio.cat/ca/tournament/1339808/match/146008258/results"
+    },
+    {
+      "category": "Cadete Masculino",
+      "tournament_id": 1339808,
+      "match_id": 146008261,
+      "home_team": "A.E. SANTA EULÀLIA",
+      "away_team": "C.N. IGUALADA",
+      "start": "2027-01-23T18:40:00+01:00",
+      "venue": "228 - Santa Eulàlia, AE",
+      "round_name": "Jornada 2",
+      "status": "confirmed",
+      "url": "https://actawp.natacio.cat/ca/tournament/1339808/match/146008261/results"
+    },
+    {
+      "category": "Cadete Masculino",
+      "tournament_id": 1339808,
+      "match_id": 146008263,
+      "home_team": "A.E. SANTA EULÀLIA",
+      "away_team": "C.N. GRANOLLERS",
+      "start": "2027-02-06T18:40:00+01:00",
+      "venue": "228 - Santa Eulàlia, AE",
+      "round_name": "Jornada 3",
+      "status": "confirmed",
+      "url": "https://actawp.natacio.cat/ca/tournament/1339808/match/146008263/results"
+    },
+    {
+      "category": "Cadete Masculino",
+      "tournament_id": 1339808,
+      "match_id": 146008267,
+      "home_team": "CN MARTORELL/CN BADIA",
+      "away_team": "A.E. SANTA EULÀLIA",
+      "start": "2027-02-13T10:15:00+01:00",
+      "venue": "175 - Martorell, CN",
+      "round_name": "Jornada 4",
+      "status": "confirmed",
+      "url": "https://actawp.natacio.cat/ca/tournament/1339808/match/146008267/results"
+    },
+    {
+      "category": "Cadete Masculino",
+      "tournament_id": 1339808,
+      "match_id": 146008273,
+      "home_team": "C.N. BANYOLES",
+      "away_team": "A.E. SANTA EULÀLIA",
+      "start": "2027-03-06T17:00:00+01:00",
+      "venue": "171 - Banyoles, CN",
+      "round_name": "Jornada 6",
+      "status": "confirmed",
+      "url": "https://actawp.natacio.cat/ca/tournament/1339808/match/146008273/results"
+    },
+    {
+      "category": "Cadete Masculino",
+      "tournament_id": 1339808,
+      "match_id": 146008276,
+      "home_team": "C.N. IGUALADA",
+      "away_team": "A.E. SANTA EULÀLIA",
+      "start": "2027-03-13T18:00:00+01:00",
+      "venue": "176 - Igualada, CN - Les Comes",
+      "round_name": "Jornada 7",
+      "status": "confirmed",
+      "url": "https://actawp.natacio.cat/ca/tournament/1339808/match/146008276/results"
+    },
+    {
+      "category": "Cadete Masculino",
+      "tournament_id": 1339808,
+      "match_id": 146008278,
+      "home_team": "C.N. GRANOLLERS",
+      "away_team": "A.E. SANTA EULÀLIA",
+      "start": "2027-04-03T10:00:00+02:00",
+      "venue": "100 - Granollers, CN - P3 - 25m coberta",
+      "round_name": "Jornada 8",
+      "status": "confirmed",
+      "url": "https://actawp.natacio.cat/ca/tournament/1339808/match/146008278/results"
+    },
+    {
+      "category": "Cadete Masculino",
+      "tournament_id": 1339808,
+      "match_id": 146008282,
+      "home_team": "A.E. SANTA EULÀLIA",
+      "away_team": "CN MARTORELL/CN BADIA",
+      "start": "2027-04-17T18:40:00+02:00",
+      "venue": "228 - Santa Eulàlia, AE",
+      "round_name": "Jornada 9",
+      "status": "confirmed",
+      "url": "https://actawp.natacio.cat/ca/tournament/1339808/match/146008282/results"
+    },
+    {
       "category": "Infantil Mixto A",
       "tournament_id": 1339809,
       "match_id": 145791290,
@@ -412,6 +508,18 @@
     {
       "category": "Alevín Mixto A",
       "tournament_id": 1339810,
+      "match_id": 146008027,
+      "home_team": "A.E. SANTA EULÀLIA A",
+      "away_team": "C.N. MATARÓ A",
+      "start": "2027-01-16T17:20:00+01:00",
+      "venue": "228 - Santa Eulàlia, AE",
+      "round_name": "Jornada 2",
+      "status": "confirmed",
+      "url": "https://actawp.natacio.cat/ca/tournament/1339810/match/146008027/results"
+    },
+    {
+      "category": "Alevín Mixto A",
+      "tournament_id": 1339810,
       "match_id": 146008031,
       "home_team": "C.N. TERRASSA A",
       "away_team": "A.E. SANTA EULÀLIA A",
@@ -456,6 +564,30 @@
       "round_name": "Jornada 6",
       "status": "confirmed",
       "url": "https://actawp.natacio.cat/ca/tournament/1339810/match/146008041/results"
+    },
+    {
+      "category": "Alevín Mixto A",
+      "tournament_id": 1339810,
+      "match_id": 146008046,
+      "home_team": "A.E. SANTA EULÀLIA A",
+      "away_team": "C.N. MONTJUIC",
+      "start": "2027-03-06T17:20:00+01:00",
+      "venue": "228 - Santa Eulàlia, AE",
+      "round_name": "Jornada 7",
+      "status": "confirmed",
+      "url": "https://actawp.natacio.cat/ca/tournament/1339810/match/146008046/results"
+    },
+    {
+      "category": "Alevín Mixto A",
+      "tournament_id": 1339810,
+      "match_id": 146008050,
+      "home_team": "A.E. SANTA EULÀLIA A",
+      "away_team": "C.N. RUBÍ A",
+      "start": "2027-03-13T17:20:00+01:00",
+      "venue": "228 - Santa Eulàlia, AE",
+      "round_name": "Jornada 8",
+      "status": "confirmed",
+      "url": "https://actawp.natacio.cat/ca/tournament/1339810/match/146008050/results"
     },
     {
       "category": "Alevín Mixto A",
@@ -518,6 +650,18 @@
       "url": "https://actawp.natacio.cat/ca/tournament/1339810/match/146008069/results"
     },
     {
+      "category": "Alevín Mixto A",
+      "tournament_id": 1339810,
+      "match_id": 146008074,
+      "home_team": "C.N. MONTJUIC",
+      "away_team": "A.E. SANTA EULÀLIA A",
+      "start": "2027-05-15T09:00:00+02:00",
+      "venue": "161 - Montjuic, CN - Zona Esportiva",
+      "round_name": "Jornada 14",
+      "status": "confirmed",
+      "url": "https://actawp.natacio.cat/ca/tournament/1339810/match/146008074/results"
+    },
+    {
       "category": "Juvenil Femenino",
       "tournament_id": 1339811,
       "match_id": 145939069,
@@ -556,6 +700,42 @@
     {
       "category": "Juvenil Femenino",
       "tournament_id": 1339811,
+      "match_id": 145939083,
+      "home_team": "A.E. SANTA EULÀLIA",
+      "away_team": "C.N. SANT ANDREU",
+      "start": "2027-01-17T12:10:00+01:00",
+      "venue": "228 - Santa Eulàlia, AE",
+      "round_name": "Jornada 4",
+      "status": "confirmed",
+      "url": "https://actawp.natacio.cat/ca/tournament/1339811/match/145939083/results"
+    },
+    {
+      "category": "Juvenil Femenino",
+      "tournament_id": 1339811,
+      "match_id": 145939087,
+      "home_team": "C.N. MOLINS DE REI",
+      "away_team": "A.E. SANTA EULÀLIA",
+      "start": "2027-01-31T12:00:00+01:00",
+      "venue": "170 - Molins De Rei, CN",
+      "round_name": "Jornada 5",
+      "status": "confirmed",
+      "url": "https://actawp.natacio.cat/ca/tournament/1339811/match/145939087/results"
+    },
+    {
+      "category": "Juvenil Femenino",
+      "tournament_id": 1339811,
+      "match_id": 145939093,
+      "home_team": "A.E. SANTA EULÀLIA",
+      "away_team": "C.N. MATARÓ",
+      "start": "2027-02-21T12:10:00+01:00",
+      "venue": "228 - Santa Eulàlia, AE",
+      "round_name": "Jornada 7",
+      "status": "confirmed",
+      "url": "https://actawp.natacio.cat/ca/tournament/1339811/match/145939093/results"
+    },
+    {
+      "category": "Juvenil Femenino",
+      "tournament_id": 1339811,
       "match_id": 145939097,
       "home_team": "A.E. SANTA EULÀLIA",
       "away_team": "C.N. SANT FELIU",
@@ -568,6 +748,18 @@
     {
       "category": "Juvenil Femenino",
       "tournament_id": 1339811,
+      "match_id": 145939102,
+      "home_team": "C.N. BADIA",
+      "away_team": "A.E. SANTA EULÀLIA",
+      "start": "2027-03-14T09:00:00+01:00",
+      "venue": "195 - Badia, CN - 25m",
+      "round_name": "Jornada 9",
+      "status": "confirmed",
+      "url": "https://actawp.natacio.cat/ca/tournament/1339811/match/145939102/results"
+    },
+    {
+      "category": "Juvenil Femenino",
+      "tournament_id": 1339811,
       "match_id": 145939106,
       "home_team": "A.E. SANTA EULÀLIA",
       "away_team": "C.N. BANYOLES/ GEIEG/ C.W. FIGUERES",
@@ -576,6 +768,42 @@
       "round_name": "Jornada 10",
       "status": "confirmed",
       "url": "https://actawp.natacio.cat/ca/tournament/1339811/match/145939106/results"
+    },
+    {
+      "category": "Juvenil Femenino",
+      "tournament_id": 1339811,
+      "match_id": 145939111,
+      "home_team": "C.N. SANT ANDREU",
+      "away_team": "A.E. SANTA EULÀLIA",
+      "start": "2027-04-11T09:00:00+02:00",
+      "venue": "164 - St Andreu, CN (25 M.)",
+      "round_name": "Jornada 11",
+      "status": "confirmed",
+      "url": "https://actawp.natacio.cat/ca/tournament/1339811/match/145939111/results"
+    },
+    {
+      "category": "Juvenil Femenino",
+      "tournament_id": 1339811,
+      "match_id": 145939115,
+      "home_team": "A.E. SANTA EULÀLIA",
+      "away_team": "C.N. MOLINS DE REI",
+      "start": "2027-04-25T12:10:00+02:00",
+      "venue": "228 - Santa Eulàlia, AE",
+      "round_name": "Jornada 12",
+      "status": "confirmed",
+      "url": "https://actawp.natacio.cat/ca/tournament/1339811/match/145939115/results"
+    },
+    {
+      "category": "Juvenil Femenino",
+      "tournament_id": 1339811,
+      "match_id": 145939121,
+      "home_team": "C.N. MATARÓ",
+      "away_team": "A.E. SANTA EULÀLIA",
+      "start": "2027-05-16T09:00:00+02:00",
+      "venue": "373 - Mataró, CN - Joan Serra - 50m descoberta",
+      "round_name": "Jornada 14",
+      "status": "confirmed",
+      "url": "https://actawp.natacio.cat/ca/tournament/1339811/match/145939121/results"
     },
     {
       "category": "Alevín Mixto A",
