@@ -28,5 +28,9 @@
   "259 - Mataró, CN - Joan Serra - 25m coberta": {"query":"Centre Natació Mataró Complex Joan Serra, Passeig del Callao, Mataró","source":"https://www.cnmataro.cat/la-historia-del-centre-natacio-mataro/"},
   "167 - Tarraco, C.N.": {"query":"Club Natació Tarraco, Passeig de Torroja 86, 43007 Tarragona","source":"https://www.google.com/maps/place//data=!4m2!3m1!1s0x12a3fcce6c64a441:0x60a18a1099324888"},
   "168 - G.E.I.E.G.": {"query":"Complex Esportiu GEiEG Sant Ponç, Carrer de l'Esport 16, 17007 Girona","source":"https://www.girona.cat/turisme/eng/dte_equipaments_santponc.php"},
-  "260 - Sabadell, CN - Antoni Monés": {"query":"Club Natació Sabadell, Carrer dels Montcada 2, 08203 Sabadell","source":"https://www.sabadell.cat/en/fitxa-repertori/102943-repertori-1681"}
+  "260 - Sabadell, CN - Antoni Monés": {"query":"Club Natació Sabadell, Carrer dels Montcada 2, 08203 Sabadell","source":"https://www.sabadell.cat/en/fitxa-repertori/102943-repertori-1681"},
+  "170 - Molins De Rei, CN": {"query":"Piscina Municipal, Club Natació Molins de Rei, Carrer Esperanto, 08750 Molins de Rei","source":"https://cnmolins.cat/contacte/","check":true},
+  "161 - Montjuic, CN - Zona Esportiva": {"query":"Club Natació Montjuïc, Carrer del Segura 36, 08038 Barcelona","source":"https://www.cnmontjuic.cat/contacto/","check":true},
+  "176 - Igualada, CN - Les Comes": {"query":"Piscina Les Comes, Carrer de Carles Riba, 08700 Igualada","source":"https://www.igualada.cat/ca/noticies/obre-el-nou-parquing-de-la-piscina-de-les-comes","check":true},
+  "373 - Mataró, CN - Joan Serra - 50m descoberta": {"query":"Centre Natació Mataró Complex Joan Serra, Passeig del Callao, Mataró","source":"https://www.cnmataro.cat/la-historia-del-centre-natacio-mataro/","check":true}
 }

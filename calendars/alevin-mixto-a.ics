@@ -358,15 +358,18 @@ URL:https://actawp.natacio.cat/ca/tournament/1339810/match/146008064/result
 END:VEVENT
 BEGIN:VEVENT
 UID:actawp-1339810-146008067@aese-waterpolo
-DTSTAMP:20261222T201153Z
+DTSTAMP:20261223T082940Z
 DTSTART:20270424T070000Z
-SEQUENCE:0
-LAST-MODIFIED:20261222T201153Z
+SEQUENCE:1
+LAST-MODIFIED:20261223T082940Z
 STATUS:CONFIRMED
 SUMMARY:Alevín Mixto A: C.N. MOLINS DE REI — A.E. SANTA EULÀLIA A
 LOCATION:170 - Molins De Rei\, CN
 DESCRIPTION:Horario Europe/Madrid. Fuente: ActaWP\nhttps://actawp.natacio.c
- at/ca/tournament/1339810/match/146008067/results\nEstado: confirmed
+ at/ca/tournament/1339810/match/146008067/results\nEstado: confirmed\nGoogl
+ e Maps: https://www.google.com/maps/search/?api=1&query=Piscina%20Municipa
+ l%2C%20Club%20Nataci%C3%B3%20Molins%20de%20Rei%2C%20Carrer%20Esperanto%2C%
+ 2008750%20Molins%20de%20Rei\n¡Ojo\, verificar piscina!
 URL:https://actawp.natacio.cat/ca/tournament/1339810/match/146008067/result
  s
 END:VEVENT
@@ -389,15 +392,18 @@ URL:https://actawp.natacio.cat/ca/tournament/1339810/match/146008069/result
 END:VEVENT
 BEGIN:VEVENT
 UID:actawp-1339810-146008074@aese-waterpolo
-DTSTAMP:20261223T075707Z
+DTSTAMP:20261223T082940Z
 DTSTART:20270515T070000Z
-SEQUENCE:0
-LAST-MODIFIED:20261223T075707Z
+SEQUENCE:1
+LAST-MODIFIED:20261223T082940Z
 STATUS:CONFIRMED
 SUMMARY:Alevín Mixto A: C.N. MONTJUIC — A.E. SANTA EULÀLIA A
 LOCATION:161 - Montjuic\, CN - Zona Esportiva
 DESCRIPTION:Horario Europe/Madrid. Fuente: ActaWP\nhttps://actawp.natacio.c
- at/ca/tournament/1339810/match/146008074/results\nEstado: confirmed
+ at/ca/tournament/1339810/match/146008074/results\nEstado: confirmed\nGoogl
+ e Maps: https://www.google.com/maps/search/?api=1&query=Club%20Nataci%C3%B
+ 3%20Montju%C3%AFc%2C%20Carrer%20del%20Segura%2036%2C%2008038%20Barcelona\n
+ ¡Ojo\, verificar piscina!
 URL:https://actawp.natacio.cat/ca/tournament/1339810/match/146008074/result
  s
 END:VEVENT

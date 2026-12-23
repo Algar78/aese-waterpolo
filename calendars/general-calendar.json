@@ -1289,6 +1289,26 @@
     "260 - Sabadell, CN - Antoni Monés": {
       "query": "Club Natació Sabadell, Carrer dels Montcada 2, 08203 Sabadell",
       "source": "https://www.sabadell.cat/en/fitxa-repertori/102943-repertori-1681"
+    },
+    "170 - Molins De Rei, CN": {
+      "query": "Piscina Municipal, Club Natació Molins de Rei, Carrer Esperanto, 08750 Molins de Rei",
+      "source": "https://cnmolins.cat/contacte/",
+      "check": true
+    },
+    "161 - Montjuic, CN - Zona Esportiva": {
+      "query": "Club Natació Montjuïc, Carrer del Segura 36, 08038 Barcelona",
+      "source": "https://www.cnmontjuic.cat/contacto/",
+      "check": true
+    },
+    "176 - Igualada, CN - Les Comes": {
+      "query": "Piscina Les Comes, Carrer de Carles Riba, 08700 Igualada",
+      "source": "https://www.igualada.cat/ca/noticies/obre-el-nou-parquing-de-la-piscina-de-les-comes",
+      "check": true
+    },
+    "373 - Mataró, CN - Joan Serra - 50m descoberta": {
+      "query": "Centre Natació Mataró Complex Joan Serra, Passeig del Callao, Mataró",
+      "source": "https://www.cnmataro.cat/la-historia-del-centre-natacio-mataro/",
+      "check": true
     }
   }
 }

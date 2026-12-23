@@ -158,15 +158,18 @@ URL:https://actawp.natacio.cat/ca/tournament/1339811/match/145939083/result
 END:VEVENT
 BEGIN:VEVENT
 UID:actawp-1339811-145939087@aese-waterpolo
-DTSTAMP:20261223T075707Z
+DTSTAMP:20261223T082940Z
 DTSTART:20270131T110000Z
-SEQUENCE:0
-LAST-MODIFIED:20261223T075707Z
+SEQUENCE:1
+LAST-MODIFIED:20261223T082940Z
 STATUS:CONFIRMED
 SUMMARY:Juvenil Femenino: C.N. MOLINS DE REI — A.E. SANTA EULÀLIA
 LOCATION:170 - Molins De Rei\, CN
 DESCRIPTION:Horario Europe/Madrid. Fuente: ActaWP\nhttps://actawp.natacio.c
- at/ca/tournament/1339811/match/145939087/results\nEstado: confirmed
+ at/ca/tournament/1339811/match/145939087/results\nEstado: confirmed\nGoogl
+ e Maps: https://www.google.com/maps/search/?api=1&query=Piscina%20Municipa
+ l%2C%20Club%20Nataci%C3%B3%20Molins%20de%20Rei%2C%20Carrer%20Esperanto%2C%
+ 2008750%20Molins%20de%20Rei\n¡Ojo\, verificar piscina!
 URL:https://actawp.natacio.cat/ca/tournament/1339811/match/145939087/result
  s
 END:VEVENT
@@ -273,15 +276,18 @@ URL:https://actawp.natacio.cat/ca/tournament/1339811/match/145939115/result
 END:VEVENT
 BEGIN:VEVENT
 UID:actawp-1339811-145939121@aese-waterpolo
-DTSTAMP:20261223T075707Z
+DTSTAMP:20261223T082940Z
 DTSTART:20270516T070000Z
-SEQUENCE:0
-LAST-MODIFIED:20261223T075707Z
+SEQUENCE:1
+LAST-MODIFIED:20261223T082940Z
 STATUS:CONFIRMED
 SUMMARY:Juvenil Femenino: C.N. MATARÓ — A.E. SANTA EULÀLIA
 LOCATION:373 - Mataró\, CN - Joan Serra - 50m descoberta
 DESCRIPTION:Horario Europe/Madrid. Fuente: ActaWP\nhttps://actawp.natacio.c
- at/ca/tournament/1339811/match/145939121/results\nEstado: confirmed
+ at/ca/tournament/1339811/match/145939121/results\nEstado: confirmed\nGoogl
+ e Maps: https://www.google.com/maps/search/?api=1&query=Centre%20Nataci%C3
+ %B3%20Matar%C3%B3%20Complex%20Joan%20Serra%2C%20Passeig%20del%20Callao%2C%
+ 20Matar%C3%B3\n¡Ojo\, verificar piscina!
 URL:https://actawp.natacio.cat/ca/tournament/1339811/match/145939121/result
  s
 END:VEVENT

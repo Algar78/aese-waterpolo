@@ -11,3 +11,7 @@ export function verifiedMapsURL(venue) {
   const entry = venues[venue];
   return entry?.query && entry.source?.startsWith('https://') ? mapsURL(venue) : null;
 }
+// Dirección localizada pero sin confirmar por el club ("check": true en data/venues.json): el partido lleva el enlace de Maps y este aviso.
+// Al confirmar la piscina basta con quitar "check". El texto es el mismo que en actawp_calendar_sync.gs (una prueba lo comprueba).
+export const VENUE_NOTE = '¡Ojo, verificar piscina!';
+export const venueNote = venue => venues[venue]?.check === true ? VENUE_NOTE : null;
