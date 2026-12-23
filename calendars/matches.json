@@ -1569,6 +1569,19 @@
       "round_verified": true
     },
     {
+      "category": "Alevín Mixto A",
+      "tournament_id": 1339810,
+      "match_id": 146008074,
+      "home_team": "C.N. MONTJUIC",
+      "away_team": "A.E. SANTA EULÀLIA A",
+      "start": "2027-03-06T09:00:00+01:00",
+      "venue": "161 - Montjuic, CN - Zona Esportiva",
+      "round_name": "Jornada 14",
+      "status": "confirmed",
+      "url": "https://actawp.natacio.cat/ca/tournament/1339810/match/146008074/results",
+      "round_verified": true
+    },
+    {
       "category": "Juvenil Femenino",
       "tournament_id": 1339811,
       "match_id": 145939078,
@@ -1930,19 +1943,6 @@
       "venue": "259 - Mataró, CN - Joan Serra - 25m coberta",
       "round_name": "Jornada 22",
       "url": "https://actawp.natacio.cat/ca/tournament/1339809/match/145574673/results",
-      "round_verified": true
-    },
-    {
-      "category": "Alevín Mixto A",
-      "tournament_id": 1339810,
-      "match_id": 146008074,
-      "home_team": "C.N. MONTJUIC",
-      "away_team": "A.E. SANTA EULÀLIA A",
-      "start": "2027-06-03T09:00:00+02:00",
-      "venue": "161 - Montjuic, CN - Zona Esportiva",
-      "round_name": "Jornada 14",
-      "status": "confirmed",
-      "url": "https://actawp.natacio.cat/ca/tournament/1339810/match/146008074/results",
       "round_verified": true
     }
   ]
