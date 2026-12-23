@@ -52,6 +52,7 @@ function clupikIdentity_(html) {
 // Ahora solo se lee si hay una prueba; si no la hay, el aviso no se interpreta.
 const AESE_DATE_REF_MAX_MS = 120*86400000;   // un cambio de fecha mayor que esto no se da por válido
 const AESE_DATE_REF_GAP_MS = 14*86400000;    // la lectura elegida debe estar al menos 14 días más cerca
+const AESE_DATE_REF_NEAR_MS = 7*86400000;    // hasta una semana de diferencia, la cercanía basta aunque caiga entre semana
 const AESE_DATE_WINDOW_PAST_MS = 3*86400000, AESE_DATE_WINDOW_FUTURE_MS = 300*86400000;
 
 function clupikDateReadings_(a,b,year) {
@@ -73,6 +74,11 @@ function clupikResolveDate_(text,receivedAtMs,reference,knownTemplate) {
   const known=reference?Date.parse(String(reference).slice(0,10)+'T12:00:00Z'):NaN;
   if (Number.isFinite(known)) {
     const sorted=readings.map(r=>({r,d:Math.abs(noon(r)-known)})).sort((x,y)=>x.d-y.d);
+    // Las ligas se juegan en fin de semana. Si la lectura más cercana cae entre semana y la otra en sábado o domingo, la cercanía
+    // no prueba nada: el 23/12/2026 «03/06/2027» (sábado 6 de marzo) se publicó como jueves 3 de junio porque el partido estaba en mayo.
+    const weekend=r=>[0,6].includes(new Date(noon(r)).getUTCDay());
+    const doubtful=sorted[0].d>AESE_DATE_REF_NEAR_MS && !weekend(sorted[0].r) && weekend(sorted[1].r);
+    if (doubtful) throw Error('Fecha Clupik ambigua: «'+text+'» puede ser '+label(readings[0])+' o '+label(readings[1])+' y la más cercana a la fecha conocida cae entre semana; contrastar origen');
     if (sorted[0].d<=AESE_DATE_REF_MAX_MS && sorted[1].d-sorted[0].d>=AESE_DATE_REF_GAP_MS) return Object.assign({how:'referencia'},sorted[0].r);
   }
   // 2. Un partido nuevo no puede estar ya jugado ni dentro de casi un año: solo en la plantilla conocida.
@@ -290,6 +296,7 @@ function aeseAlertUnreadable_(props,items,nowMs) {
       'Estos avisos de Clupik no se han podido interpretar y el calendario NO se ha modificado por ellos:\n'+shown.join('\n')+
       (pending.length>shown.length?'\n- … y '+(pending.length-shown.length)+' más':'')+'\n\n'+
       'Pueden contener un cambio real de un partido: ábrelos en Gmail y, si lo es, compruébalo en ActaWP.\n'+
+      'Si la duda es la fecha, basta con poner el evento del Google Calendar en el día correcto: el aviso se aplicará solo en la siguiente lectura.\n'+
       'El sistema los vuelve a leer durante 72 horas por si el calendario llega a conocer la fecha oficial; pasado ese plazo los aparta para que no frenen el resto de avisos. No habrá más correos sobre ellos.\n'+
       'https://script.google.com/home/projects/1gyRPkwFnWnzlyufrKxLL7BpFFHZjLXlNY9lDL_zVzTD_Wpwd5PIIi10A/executions');
     pending.forEach(item=>props.setProperty('AESE_ALERT_aviso_'+item.id,String(nowMs)));
