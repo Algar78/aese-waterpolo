@@ -115,3 +115,30 @@ function repairAESELegacyDuplicates_(apply) {
     return plan.length;
   } finally {lock.releaseLock();}
 }
+
+// Corrige la fecha guardada de un aviso de Clupik que se leyó con el día y el mes al revés. Solo toca los partidos de la lista, y solo
+// si conservan exactamente la fecha equivocada: repetirla, o ejecutarla después de otro aviso, no cambia nada. Cada fecha correcta se
+// comprobó en la ficha oficial de ActaWP. Se ejecuta a mano desde el editor.
+const AESE_NOTICE_DATE_FIXES = [
+  {id:'1339810:146008074', wrong:'2027-06-03T09:00:00+02:00', right:'2027-03-06T09:00:00+01:00'}    // aviso del 23/12/2026: «03/06/2027»
+];
+function corregirFechasAvisosAESE() {
+  const lock=LockService.getScriptLock();
+  if(!lock.tryLock(1000)) throw Error('Hay otra sincronización en marcha; repetir en un minuto');
+  try {
+    const props=PropertiesService.getScriptProperties(), calendar=CalendarApp.getCalendarById(ACTAWP_CALENDAR_ID);
+    if(!calendar) throw Error('Calendario AESE no accesible');
+    ACTAWP_VENUES=AESE_OFFLINE_BUNDLE.venues;
+    ACTAWP_EVENT_CACHE={};
+    const results=AESE_NOTICE_DATE_FIXES.map(fix=>{
+      const key=AESE_NOTICE_PREFIX+fix.id, saved=JSON.parse(props.getProperty(key)||'null');
+      if(!saved || saved.start!==fix.wrong) return fix.id+' sin cambios';
+      const match=Object.assign(saved,{start:fix.right,date_resolution:'verificada'});
+      props.setProperty(key,JSON.stringify(match));
+      aeseMarkFeedsDirty_(props);
+      return fix.id+' '+reconcileActaWPMatch_(calendar,match);
+    });
+    console.log(results.join('; '));
+    return results;
+  } finally { ACTAWP_EVENT_CACHE=null; lock.releaseLock(); }
+}
