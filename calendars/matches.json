@@ -968,19 +968,6 @@
       "round_verified": true
     },
     {
-      "category": "Alevín Mixto B",
-      "tournament_id": 1339810,
-      "calendar_id": 3714193,
-      "match_id": 145609069,
-      "home_team": "C.N. MANRESA B",
-      "away_team": "A.E. SANTA EULÀLIA B",
-      "start": "2027-01-16T11:00:00+01:00",
-      "venue": "346 - Manresa, CN - 50m",
-      "round_name": "Jornada 10",
-      "url": "https://actawp.natacio.cat/ca/tournament/1339810/match/145609069/results",
-      "round_verified": true
-    },
-    {
       "category": "Alevín Mixto A",
       "tournament_id": 1339810,
       "match_id": 146008027,
@@ -1526,6 +1513,20 @@
       "venue": "228 - Santa Eulàlia, AE",
       "round_name": "Jornada 14",
       "url": "https://actawp.natacio.cat/ca/tournament/1339806/match/145574457/results",
+      "round_verified": true
+    },
+    {
+      "category": "Alevín Mixto B",
+      "tournament_id": 1339810,
+      "calendar_id": 3714193,
+      "match_id": 145609069,
+      "home_team": "C.N. MANRESA B",
+      "away_team": "A.E. SANTA EULÀLIA B",
+      "start": "2027-02-27T11:00:00+01:00",
+      "venue": "346 - Manresa, CN - 50m",
+      "round_name": "Jornada 10",
+      "url": "https://actawp.natacio.cat/ca/tournament/1339810/match/145609069/results",
+      "status": "confirmed",
       "round_verified": true
     },
     {
