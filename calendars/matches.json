@@ -916,19 +916,6 @@
       "round_verified": true
     },
     {
-      "category": "Infantil Mixto A",
-      "tournament_id": 1339809,
-      "match_id": 145791319,
-      "home_team": "C.N. GRANOLLERS",
-      "away_team": "A.E. SANTA EULÀLIA A",
-      "start": "2027-01-10T09:00:00+01:00",
-      "venue": "100 - Granollers, CN - P3 - 25m coberta",
-      "round_name": "Jornada 6",
-      "status": "confirmed",
-      "url": "https://actawp.natacio.cat/ca/tournament/1339809/match/145791319/results",
-      "round_verified": true
-    },
-    {
       "category": "Alevín Mixto B",
       "tournament_id": 1339810,
       "calendar_id": 3714193,
@@ -942,12 +929,25 @@
       "round_verified": true
     },
     {
+      "category": "Infantil Mixto A",
+      "tournament_id": 1339809,
+      "match_id": 145791319,
+      "home_team": "C.N. GRANOLLERS",
+      "away_team": "A.E. SANTA EULÀLIA A",
+      "start": "2027-01-10T10:00:00+01:00",
+      "venue": "100 - Granollers, CN - P3 - 25m coberta",
+      "round_name": "Jornada 6",
+      "status": "confirmed",
+      "url": "https://actawp.natacio.cat/ca/tournament/1339809/match/145791319/results",
+      "round_verified": true
+    },
+    {
       "category": "Juvenil Masculino",
       "tournament_id": 1339807,
       "match_id": 145791427,
       "home_team": "C.N. GRANOLLERS/CWP SANT ADRIÀ",
       "away_team": "A.E. SANTA EULÀLIA",
-      "start": "2027-01-10T10:30:00+01:00",
+      "start": "2027-01-10T11:30:00+01:00",
       "venue": "100 - Granollers, CN - P3 - 25m coberta",
       "round_name": "Jornada 7",
       "status": "confirmed",
@@ -1438,19 +1438,6 @@
       "round_verified": true
     },
     {
-      "category": "Alevín Mixto A",
-      "tournament_id": 1339810,
-      "match_id": 146008041,
-      "home_team": "C.N. SANT ANDREU A",
-      "away_team": "A.E. SANTA EULÀLIA A",
-      "start": "2027-02-20T15:30:00+01:00",
-      "venue": "297 - Sant Andreu, CN - Trinitat Vella",
-      "round_name": "Jornada 6",
-      "status": "confirmed",
-      "url": "https://actawp.natacio.cat/ca/tournament/1339810/match/146008041/results",
-      "round_verified": true
-    },
-    {
       "category": "Juvenil Femenino",
       "tournament_id": 1339811,
       "match_id": 145939106,
@@ -1474,19 +1461,6 @@
       "round_name": "Jornada 12",
       "status": "confirmed",
       "url": "https://actawp.natacio.cat/ca/tournament/1339807/match/145791447/results",
-      "round_verified": true
-    },
-    {
-      "category": "Infantil Mixto B",
-      "tournament_id": 1339809,
-      "calendar_id": 3714183,
-      "match_id": 145574626,
-      "home_team": "A.E. SANTA EULÀLIA B",
-      "away_team": "C.N. SABADELL B",
-      "start": "2027-02-21T10:50:00+01:00",
-      "venue": "228 - Santa Eulàlia, AE",
-      "round_name": "Jornada 14",
-      "url": "https://actawp.natacio.cat/ca/tournament/1339809/match/145574626/results",
       "round_verified": true
     },
     {
@@ -1543,6 +1517,19 @@
       "round_verified": true
     },
     {
+      "category": "Alevín Mixto A",
+      "tournament_id": 1339810,
+      "match_id": 146008041,
+      "home_team": "C.N. SANT ANDREU A",
+      "away_team": "A.E. SANTA EULÀLIA A",
+      "start": "2027-02-27T16:45:00+01:00",
+      "venue": "297 - Sant Andreu, CN - Trinitat Vella",
+      "round_name": "Jornada 6",
+      "status": "confirmed",
+      "url": "https://actawp.natacio.cat/ca/tournament/1339810/match/146008041/results",
+      "round_verified": true
+    },
+    {
       "category": "Juvenil Masculino",
       "tournament_id": 1339807,
       "match_id": 145791423,
@@ -1553,6 +1540,20 @@
       "round_name": "Jornada 6",
       "status": "confirmed",
       "url": "https://actawp.natacio.cat/ca/tournament/1339807/match/145791423/results",
+      "round_verified": true
+    },
+    {
+      "category": "Infantil Mixto B",
+      "tournament_id": 1339809,
+      "calendar_id": 3714183,
+      "match_id": 145574626,
+      "home_team": "A.E. SANTA EULÀLIA B",
+      "away_team": "C.N. SABADELL B",
+      "start": "2027-02-27T18:40:00+01:00",
+      "venue": "228 - Santa Eulàlia, AE",
+      "round_name": "Jornada 14",
+      "url": "https://actawp.natacio.cat/ca/tournament/1339809/match/145574626/results",
+      "status": "confirmed",
       "round_verified": true
     },
     {
