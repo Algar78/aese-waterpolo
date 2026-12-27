@@ -1334,19 +1334,6 @@
       "round_verified": true
     },
     {
-      "category": "Cadete Masculino",
-      "tournament_id": 1339808,
-      "match_id": 146008267,
-      "home_team": "CN MARTORELL/CN BADIA",
-      "away_team": "A.E. SANTA EULÀLIA",
-      "start": "2027-02-13T10:15:00+01:00",
-      "venue": "175 - Martorell, CN",
-      "round_name": "Jornada 4",
-      "status": "confirmed",
-      "url": "https://actawp.natacio.cat/ca/tournament/1339808/match/146008267/results",
-      "round_verified": true
-    },
-    {
       "category": "1a Div Fem Absoluta B",
       "tournament_id": 1339806,
       "calendar_id": 3713773,
@@ -1357,6 +1344,19 @@
       "venue": "228 - Santa Eulàlia, AE",
       "round_name": "Jornada 16",
       "url": "https://actawp.natacio.cat/ca/tournament/1339806/match/145574468/results",
+      "round_verified": true
+    },
+    {
+      "category": "Cadete Masculino",
+      "tournament_id": 1339808,
+      "match_id": 146008267,
+      "home_team": "CN MARTORELL/CN BADIA",
+      "away_team": "A.E. SANTA EULÀLIA",
+      "start": "2027-02-13T16:00:00+01:00",
+      "venue": "175 - Martorell, CN",
+      "round_name": "Jornada 4",
+      "status": "confirmed",
+      "url": "https://actawp.natacio.cat/ca/tournament/1339808/match/146008267/results",
       "round_verified": true
     },
     {
