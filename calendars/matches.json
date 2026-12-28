@@ -1583,6 +1583,19 @@
       "round_verified": true
     },
     {
+      "category": "Cadete Masculino",
+      "tournament_id": 1339808,
+      "match_id": 146008273,
+      "home_team": "C.N. BANYOLES",
+      "away_team": "A.E. SANTA EULÀLIA",
+      "start": "2027-03-06T15:30:00+01:00",
+      "venue": "171 - Banyoles, CN",
+      "round_name": "Jornada 6",
+      "status": "confirmed",
+      "url": "https://actawp.natacio.cat/ca/tournament/1339808/match/146008273/results",
+      "round_verified": true
+    },
+    {
       "category": "Juvenil Femenino",
       "tournament_id": 1339811,
       "match_id": 145939078,
@@ -1593,19 +1606,6 @@
       "round_name": "Jornada 3",
       "status": "confirmed",
       "url": "https://actawp.natacio.cat/ca/tournament/1339811/match/145939078/results",
-      "round_verified": true
-    },
-    {
-      "category": "Cadete Masculino",
-      "tournament_id": 1339808,
-      "match_id": 146008273,
-      "home_team": "C.N. BANYOLES",
-      "away_team": "A.E. SANTA EULÀLIA",
-      "start": "2027-03-06T17:00:00+01:00",
-      "venue": "171 - Banyoles, CN",
-      "round_name": "Jornada 6",
-      "status": "confirmed",
-      "url": "https://actawp.natacio.cat/ca/tournament/1339808/match/146008273/results",
       "round_verified": true
     },
     {
